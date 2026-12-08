@@ -8,7 +8,7 @@ const app=document.getElementById("app"), home=app.innerHTML, cats={
 document.getElementById("year").textContent=new Date().getFullYear();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initial=s=>(s||"?").trim()[0].toUpperCase(), catOpts=()=>'<option>Aleatória</option>'+Object.keys(cats).map(c=>'<option>'+c+'</option>').join("");
-let g=null, sb=null, room=null, poll=null, voted=false, clock=null;
+let g=null, sb=null, room=null, poll=null, voted=false, clock=null, phaseRendered="", lobbyCount=-1;
 const stop=()=>{clearInterval(poll);clearInterval(clock);poll=clock=null};
 function render(h,keep=false){if(!keep)stop();app.innerHTML=h;scrollTo({top:0,behavior:"smooth"})}
 function shell(k,t,d,b){return '<section class="screen"><button class="back-link" data-a="home">← VOLTAR AO INÍCIO</button><div class="kicker">'+k+'</div><h1 class="page-title">'+t+'</h1><p class="page-subtitle">'+d+'</p>'+b+'</section>'}
@@ -55,7 +55,7 @@ async function joinRoom(code,name){let t=token(),d=await rpc("alibi_join_room",{
 const snap=()=>rpc("alibi_room_snapshot",{p_code:room.code,p_token:room.token});
 async function openRoom(){render('<div class="loading"><span class="spinner"></span> Conectando à sala...</div>',true);await refresh();poll=setInterval(refresh,2500)}
 function rows(ps){return '<div class="player-list">'+ps.map(p=>'<div class="player-row"><span>'+esc(p.name)+'</span><small>'+(p.is_host?"ANFITRIÃO":"JOGADOR")+'</small></div>').join("")+'</div>'}
-async function refresh(){if(!room)return;try{let d=await snap();if(d.phase==="waiting")lobby(d);else if(d.phase==="reveal")myWord();else if(d.phase==="discussion")onlineDiscussion();else if(d.phase==="voting")onlineVote(d);else if(d.phase==="results")onlineResult()}catch(e){render(shell("SALA","Conexão interrompida.",esc(e.message),'<button class="button button-primary" data-a="retry">Tentar novamente</button>'),true)}}
+async function refresh(){if(!room)return;try{let d=await snap();if(d.phase!==phaseRendered){phaseRendered=d.phase;if(d.phase==="waiting"){lobbyCount=d.players.length;lobby(d)}else if(d.phase==="reveal")myWord();else if(d.phase==="discussion")onlineDiscussion();else if(d.phase==="voting")onlineVote(d);else if(d.phase==="results")onlineResult()}else if(d.phase==="waiting"&&d.players.length!==lobbyCount){lobbyCount=d.players.length;lobby(d)}else if(d.phase==="voting"&&(voted||d.has_voted))onlineVote(d)}catch(e){render(shell("SALA","Conexão interrompida.",esc(e.message),'<button class="button button-primary" data-a="retry">Tentar novamente</button>'),true)}}
 function lobby(d){render(shell("SALA DE ESPERA","Reúna sua equipe.","Compartilhe o código. São necessários ao menos 3 jogadores.",`
 <div class="panel center"><div class="field-label">CÓDIGO DA PARTIDA</div><div class="secret-word" style="letter-spacing:.2em">${esc(d.code)}</div><button class="button button-secondary button-small" data-a="copy">Copiar código</button><div class="divider"></div><div class="row-between"><b>Jogadores</b><span class="pill">${d.players.length} NA SALA</span></div>${rows(d.players)}
 ${room.host?'<div class="form-grid"><label class="field"><span class="field-label">IMPOSTORES</span><select class="select" id="ni"><option value="1">1</option><option value="2">2</option></select></label><label class="field"><span class="field-label">CATEGORIA</span><select class="select" id="oc">'+catOpts()+'</select></label></div><button class="button button-primary button-full" data-a="start" '+(d.players.length<3?"disabled":"")+'>Iniciar investigação ↗</button>':'<div class="notice">Aguardando o anfitrião iniciar.</div>'}</div><button class="back-link" data-a="leave">SAIR DA SALA</button>`),true)}
@@ -73,10 +73,10 @@ else if(a==="vote"){g.vi=0;g.votes=[];voting()}else if(a==="pick"){g.pick=+b.dat
 else if(a==="send"&&!room){g.votes.push(g.pick);g.vi++;g.pick=null;voting()}else if(a==="again")start(g.players.map(p=>p.name),g.imps.size,g.cat);
 else if(a==="copy"){await navigator.clipboard.writeText(room.code);b.textContent="Copiado ✓"}
 else if(a==="start"){await rpc("alibi_start_round",{p_code:room.code,p_token:room.token,p_category:v("oc"),p_impostors:+v("ni")});voted=false;refresh()}
-else if(a==="seen")await phase("discussion");else if(a==="openvote")await phase("voting");
+else if(a==="seen"){await rpc("alibi_mark_seen",{p_code:room.code,p_token:room.token});await refresh()}else if(a==="openvote")await phase("voting");
 else if(a==="choose"){document.querySelectorAll(".vote-option").forEach(x=>x.classList.toggle("selected",x.dataset.id===b.dataset.id));let s=document.getElementById("send");s.dataset.target=b.dataset.id;s.disabled=false}
 else if(a==="send"&&room){await rpc("alibi_submit_vote",{p_code:room.code,p_token:room.token,p_target:b.dataset.target});voted=true;refresh()}
-else if(a==="finish")await phase("results");else if(a==="new")await phase("waiting");else if(a==="retry")refresh();else if(a==="leave"){room=null;onlineMenu()}
+else if(a==="finish")await phase("results");else if(a==="new")await phase("waiting");else if(a==="retry")refresh();else if(a==="leave"){room=null;phaseRendered="";lobbyCount=-1;onlineMenu()}
 }catch(ex){error(ex.message||"Não foi possível concluir.")}});
 document.addEventListener("submit",async e=>{let f=e.target;if(!["local","create","join"].includes(f.id))return;e.preventDefault();try{if(f.id==="local"){let ns=v("names").split(/\r?\n/).map(x=>x.trim()).filter(Boolean),n=+v("nimp");if(ns.length<3||ns.length>16)return error("Adicione de 3 a 16 jogadores.");if(new Set(ns.map(x=>x.toLowerCase())).size!==ns.length)return error("Use nomes diferentes.");if(n>=ns.length-1)return error("Deixe ao menos 2 jogadores inocentes.");start(ns,n,v("cat"))}else{let name=v("oname").trim();if(name.length<2)return error("Informe um nome com pelo menos 2 letras.");if(f.id==="create")await createRoom(name);else{let code=v("code").trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(code))return error("O código deve ter 5 caracteres.");await joinRoom(code,name)}}}catch(ex){error(ex.message||"Falha ao iniciar.")}});
 })();
