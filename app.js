@@ -101,7 +101,7 @@ document.addEventListener("submit",async e=>{
 let f=e.target;if(!["local","create","join"].includes(f.id))return;e.preventDefault();
 try{
 if(f.id==="local"){
-let ns=v("names").split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean),n=+v("nimp"),chosen=selectedCategories("local-category"),extra=customWords("local-custom");
+let ns=v("names").split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean),n=+v("nimp"),chosen=selectedCategories("local-category"),extra=customWords("local-custom");
 if(ns.length<3||ns.length>16)return error("Adicione de 3 a 16 jogadores.");
 if(new Set(ns.map(x=>x.toLowerCase())).size!==ns.length)return error("Use nomes diferentes.");
 if(n>=ns.length-1)return error("Deixe ao menos 2 jogadores inocentes.");
