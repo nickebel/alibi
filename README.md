@@ -11,7 +11,7 @@ Aplicação web estática, em português, responsiva para celular e computador.
 - Escolha de impostores, deixando pelo menos 2 inocentes.
 - Categorias de palavras ou seleção aleatória.
 - Revelação individual e sigilosa, passando um único celular.
-- Pista contextual exclusiva para o impostor, sem mostrar a palavra.
+- Pista contextual indireta para o impostor, sem entregar a palavra.
 - Lista inicial já preenchida com Nick, Abraão, Italo, Dirceu, Ellen, Gustavo e Celestino.
 - Discussão com temporizador.
 - Votação individual no mesmo aparelho.
@@ -42,7 +42,7 @@ As atribuições ficam em tabelas sem acesso direto pelo navegador. O cliente us
 
 1. Crie um projeto em https://supabase.com/.
 2. Abra **SQL Editor → New query**.
-3. Copie todo o conteúdo de supabase/schema.sql, execute e aguarde a confirmação.
+3. Sempre que houver atualização no banco, copie todo o conteúdo atual de supabase/schema.sql, execute no SQL Editor e aguarde a confirmação. O script atualiza as pistas existentes.
 4. Em **Project Settings → API**, copie a **Project URL** e a chave **anon / publishable**. Não use service_role.
 5. Edite config.js e preencha:
 
