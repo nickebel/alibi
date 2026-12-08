@@ -76,59 +76,58 @@ on conflict (category, word) do nothing;
 
 update public.alibi_words
 set hint = case word
-    when 'Girafa' then 'Tem um pescoço enorme e gosta de folhas altas.'
-    when 'Pinguim' then 'É uma ave que não voa e vive em lugares gelados.'
-    when 'Golfinho' then 'É um mamífero marinho conhecido por sua inteligência.'
-    when 'Coruja' then 'É uma ave muito associada à noite.'
-    when 'Canguru' then 'Carrega o filhote em uma bolsa na barriga.'
-    when 'Tubarão' then 'É um predador que vive no mar.'
-    when 'Polvo' then 'Tem oito braços e vive no oceano.'
-    when 'Raposa' then 'É conhecida por ser esperta e ter uma cauda comprida.'
-    when 'Tartaruga' then 'Tem um casco que protege seu corpo.'
-    when 'Abelha' then 'Vive em colmeias e produz algo doce.'
-    when 'Lasanha' then 'É feita com camadas e costuma ir ao forno.'
-    when 'Brigadeiro' then 'É um docinho muito comum em festas brasileiras.'
-    when 'Acarajé' then 'É uma comida baiana feita com feijão-fradinho.'
-    when 'Pipoca' then 'É um lanche feito a partir de grãos que estouram.'
-    when 'Sushi' then 'É um prato japonês muito conhecido.'
-    when 'Coxinha' then 'É um salgado brasileiro geralmente recheado com frango.'
-    when 'Tapioca' then 'É feita com goma e pode ter recheios doces ou salgados.'
-    when 'Hambúrguer' then 'Costuma ser montado em um pão redondo.'
-    when 'Feijoada' then 'É um prato brasileiro feito com feijão e carnes.'
-    when 'Sorvete' then 'É uma sobremesa gelada.'
-    when 'Guarda-chuva' then 'É usado quando o tempo fecha e começa a cair água.'
-    when 'Abajur' then 'Fica em mesas e cria uma iluminação suave.'
-    when 'Relógio' then 'Ajuda a acompanhar as horas.'
-    when 'Tesoura' then 'Tem duas lâminas que se encontram para cortar.'
-    when 'Mochila' then 'É carregada nas costas e guarda objetos.'
-    when 'Espelho' then 'Mostra a imagem de quem está à sua frente.'
-    when 'Lanterna' then 'Ajuda a enxergar quando falta luz.'
-    when 'Câmera' then 'Registra momentos em fotos ou vídeos.'
-    when 'Garrafa' then 'Serve para guardar e transportar líquidos.'
-    when 'Fone' then 'É usado para ouvir áudio sem precisar de alto-falantes.'
-    when 'Biblioteca' then 'É um lugar cheio de livros para consulta ou empréstimo.'
-    when 'Aeroporto' then 'É onde as pessoas embarcam e desembarcam de aviões.'
-    when 'Praia' then 'Tem areia, mar e costuma atrair visitantes.'
-    when 'Hospital' then 'É um local de atendimento e cuidados médicos.'
-    when 'Museu' then 'Guarda objetos históricos, artísticos ou científicos.'
-    when 'Cinema' then 'É um lugar onde as pessoas assistem a filmes.'
-    when 'Floresta' then 'É uma área extensa com muitas árvores e animais.'
-    when 'Estádio' then 'Recebe grandes eventos esportivos.'
-    when 'Castelo' then 'É uma construção antiga associada a reis e rainhas.'
-    when 'Escola' then 'É onde os alunos estudam e aprendem.'
-    when 'Astronauta' then 'Trabalha em missões fora da Terra.'
-    when 'Detetive' then 'Investiga casos e procura pistas.'
-    when 'Chef' then 'Comanda uma cozinha e cria pratos.'
-    when 'Bombeiro' then 'Atende emergências e combate incêndios.'
-    when 'Arquiteto' then 'Planeja espaços e projetos de construções.'
-    when 'Mágico' then 'Faz apresentações com truques e ilusões.'
-    when 'Fotógrafo' then 'Registra imagens usando uma câmera.'
-    when 'Piloto' then 'Comanda uma aeronave.'
-    when 'Juiz' then 'Tem a função de decidir questões em um tribunal.'
-    when 'Cientista' then 'Investiga perguntas e realiza experimentos.'
-    else 'Pense em uma característica ou associação relacionada à palavra.'
-  end
-where hint is null;
+    when 'Girafa' then 'É uma presença difícil de ignorar em um safári.',
+    when 'Pinguim' then 'Seu jeito de andar chama mais atenção que sua velocidade.',
+    when 'Golfinho' then 'Costuma ser associado a apresentações e acrobacias no mar.',
+    when 'Coruja' then 'Virou símbolo de sabedoria em muitas histórias.',
+    when 'Canguru' then 'É um dos símbolos mais lembrados da Austrália.',
+    when 'Tubarão' then 'Seu nome aparece com frequência em histórias de suspense no oceano.',
+    when 'Polvo' then 'É famoso por escapar de situações que parecem impossíveis.',
+    when 'Raposa' then 'Em fábulas, costuma representar astúcia.',
+    when 'Tartaruga' then 'É lembrada pela calma e pela longevidade.',
+    when 'Abelha' then 'Tem um papel pequeno, mas importante, na produção de muitos alimentos.',
+    when 'Lasanha' then 'É um prato que costuma render travessas e disputa pela última porção.',
+    when 'Brigadeiro' then 'É presença quase obrigatória em comemorações brasileiras.',
+    when 'Acarajé' then 'É uma das comidas de rua mais marcantes da Bahia.',
+    when 'Pipoca' then 'Seu cheiro costuma anunciar uma sessão de entretenimento.',
+    when 'Sushi' then 'Nele, apresentação e frescor fazem parte da experiência.',
+    when 'Coxinha' then 'Faz sucesso em festas, lanchonetes e balcões de padaria.',
+    when 'Tapioca' then 'No café da manhã, pode aparecer no lugar do pão.',
+    when 'Hambúrguer' then 'É um clássico de lanchonetes e redes de fast-food.',
+    when 'Feijoada' then 'É associada a encontros de fim de semana e bons acompanhamentos.',
+    when 'Sorvete' then 'No calor, pode virar sobremesa ou até passeio.',
+    when 'Guarda-chuva' then 'Costuma ser lembrado quando a previsão do tempo muda.',
+    when 'Abajur' then 'Ajuda a criar um clima confortável para ler antes de dormir.',
+    when 'Relógio' then 'Muita gente olha para ele mesmo com o celular por perto.',
+    when 'Tesoura' then 'Quase sempre aparece em gavetas de escola ou escritório.',
+    when 'Mochila' then 'Companheira de rotina de estudantes e de pequenas viagens.',
+    when 'Espelho' then 'Antes de sair de casa, muita gente faz uma última conferência nele.',
+    when 'Lanterna' then 'É o tipo de objeto que faz falta quando a energia acaba.',
+    when 'Câmera' then 'Durante muito tempo, foi companheira inseparável de viagens.',
+    when 'Garrafa' then 'É comum entre quem tenta manter o hábito de beber água.',
+    when 'Fone' then 'Ajuda a criar uma bolha particular em lugares movimentados.',
+    when 'Biblioteca' then 'O silêncio é quase uma regra não escrita desse lugar.',
+    when 'Aeroporto' then 'Despedidas e reencontros acontecem ali todos os dias.',
+    when 'Praia' then 'O movimento muda bastante conforme o clima e o feriado.',
+    when 'Hospital' then 'Plantões e salas de espera fazem parte da rotina desse lugar.',
+    when 'Museu' then 'Muita gente visita para ver coisas que não estão à venda.',
+    when 'Cinema' then 'As luzes diminuem antes de a história começar.',
+    when 'Floresta' then 'Pode esconder trilhas e sons que a cidade não tem.',
+    when 'Estádio' then 'O barulho da torcida pode ser ouvido de longe.',
+    when 'Castelo' then 'Aparece bastante em contos de reis, rainhas e lendas.',
+    when 'Escola' then 'O sinal costuma marcar os diferentes momentos do dia.',
+    when 'Astronauta' then 'É uma profissão que depende de muito treino e equipes enormes.',
+    when 'Detetive' then 'Precisa juntar pequenos detalhes para entender uma história.',
+    when 'Chef' then 'Seu trabalho pode continuar mesmo depois de a cozinha fechar.',
+    when 'Bombeiro' then 'É chamado quando uma situação exige coragem e coordenação.',
+    when 'Arquiteto' then 'Antes de existir um prédio, já existe o trabalho dessa pessoa.',
+    when 'Mágico' then 'O público tenta descobrir o segredo, mas o momento certo é parte do espetáculo.',
+    when 'Fotógrafo' then 'Às vezes espera bastante para conseguir registrar um único instante.',
+    when 'Piloto' then 'Antes de cada viagem, existe uma rotina de checagens.',
+    when 'Juiz' then 'Ouvir os dois lados é essencial para seu trabalho.',
+    when 'Cientista' then 'Avança com perguntas, testes e resultados que podem surpreender.'
+    else coalesce(hint, 'Pense em uma associação relacionada à palavra, sem descrevê-la diretamente.')
+  end;
 
 create or replace function public.alibi_create_room(p_name text, p_token uuid)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
