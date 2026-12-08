@@ -28,6 +28,7 @@ create table if not exists public.alibi_words (
   id bigserial primary key,
   category text not null,
   word text not null,
+  hint text,
   unique(category, word)
 );
 
@@ -36,9 +37,13 @@ create table if not exists public.alibi_round_assignments (
   round_no integer not null,
   player_id uuid not null references public.alibi_players(id) on delete cascade,
   word text not null,
+  hint text,
   is_impostor boolean not null default false,
   primary key (room_id, round_no, player_id)
 );
+
+alter table public.alibi_words add column if not exists hint text;
+alter table public.alibi_round_assignments add column if not exists hint text;
 
 create table if not exists public.alibi_votes (
   room_id uuid not null references public.alibi_rooms(id) on delete cascade,
@@ -68,6 +73,62 @@ insert into public.alibi_words(category, word) values
 ('Lugares','Biblioteca'),('Lugares','Aeroporto'),('Lugares','Praia'),('Lugares','Hospital'),('Lugares','Museu'),('Lugares','Cinema'),('Lugares','Floresta'),('Lugares','Estádio'),('Lugares','Castelo'),('Lugares','Escola'),
 ('Profissões','Astronauta'),('Profissões','Detetive'),('Profissões','Chef'),('Profissões','Bombeiro'),('Profissões','Arquiteto'),('Profissões','Mágico'),('Profissões','Fotógrafo'),('Profissões','Piloto'),('Profissões','Juiz'),('Profissões','Cientista')
 on conflict (category, word) do nothing;
+
+update public.alibi_words
+set hint = case word
+    when 'Girafa' then 'Tem um pescoço enorme e gosta de folhas altas.'
+    when 'Pinguim' then 'É uma ave que não voa e vive em lugares gelados.'
+    when 'Golfinho' then 'É um mamífero marinho conhecido por sua inteligência.'
+    when 'Coruja' then 'É uma ave muito associada à noite.'
+    when 'Canguru' then 'Carrega o filhote em uma bolsa na barriga.'
+    when 'Tubarão' then 'É um predador que vive no mar.'
+    when 'Polvo' then 'Tem oito braços e vive no oceano.'
+    when 'Raposa' then 'É conhecida por ser esperta e ter uma cauda comprida.'
+    when 'Tartaruga' then 'Tem um casco que protege seu corpo.'
+    when 'Abelha' then 'Vive em colmeias e produz algo doce.'
+    when 'Lasanha' then 'É feita com camadas e costuma ir ao forno.'
+    when 'Brigadeiro' then 'É um docinho muito comum em festas brasileiras.'
+    when 'Acarajé' then 'É uma comida baiana feita com feijão-fradinho.'
+    when 'Pipoca' then 'É um lanche feito a partir de grãos que estouram.'
+    when 'Sushi' then 'É um prato japonês muito conhecido.'
+    when 'Coxinha' then 'É um salgado brasileiro geralmente recheado com frango.'
+    when 'Tapioca' then 'É feita com goma e pode ter recheios doces ou salgados.'
+    when 'Hambúrguer' then 'Costuma ser montado em um pão redondo.'
+    when 'Feijoada' then 'É um prato brasileiro feito com feijão e carnes.'
+    when 'Sorvete' then 'É uma sobremesa gelada.'
+    when 'Guarda-chuva' then 'É usado quando o tempo fecha e começa a cair água.'
+    when 'Abajur' then 'Fica em mesas e cria uma iluminação suave.'
+    when 'Relógio' then 'Ajuda a acompanhar as horas.'
+    when 'Tesoura' then 'Tem duas lâminas que se encontram para cortar.'
+    when 'Mochila' then 'É carregada nas costas e guarda objetos.'
+    when 'Espelho' then 'Mostra a imagem de quem está à sua frente.'
+    when 'Lanterna' then 'Ajuda a enxergar quando falta luz.'
+    when 'Câmera' then 'Registra momentos em fotos ou vídeos.'
+    when 'Garrafa' then 'Serve para guardar e transportar líquidos.'
+    when 'Fone' then 'É usado para ouvir áudio sem precisar de alto-falantes.'
+    when 'Biblioteca' then 'É um lugar cheio de livros para consulta ou empréstimo.'
+    when 'Aeroporto' then 'É onde as pessoas embarcam e desembarcam de aviões.'
+    when 'Praia' then 'Tem areia, mar e costuma atrair visitantes.'
+    when 'Hospital' then 'É um local de atendimento e cuidados médicos.'
+    when 'Museu' then 'Guarda objetos históricos, artísticos ou científicos.'
+    when 'Cinema' then 'É um lugar onde as pessoas assistem a filmes.'
+    when 'Floresta' then 'É uma área extensa com muitas árvores e animais.'
+    when 'Estádio' then 'Recebe grandes eventos esportivos.'
+    when 'Castelo' then 'É uma construção antiga associada a reis e rainhas.'
+    when 'Escola' then 'É onde os alunos estudam e aprendem.'
+    when 'Astronauta' then 'Trabalha em missões fora da Terra.'
+    when 'Detetive' then 'Investiga casos e procura pistas.'
+    when 'Chef' then 'Comanda uma cozinha e cria pratos.'
+    when 'Bombeiro' then 'Atende emergências e combate incêndios.'
+    when 'Arquiteto' then 'Planeja espaços e projetos de construções.'
+    when 'Mágico' then 'Faz apresentações com truques e ilusões.'
+    when 'Fotógrafo' then 'Registra imagens usando uma câmera.'
+    when 'Piloto' then 'Comanda uma aeronave.'
+    when 'Juiz' then 'Tem a função de decidir questões em um tribunal.'
+    when 'Cientista' then 'Investiga perguntas e realiza experimentos.'
+    else 'Pense em uma característica ou associação relacionada à palavra.'
+  end
+where hint is null;
 
 create or replace function public.alibi_create_room(p_name text, p_token uuid)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
@@ -145,6 +206,7 @@ declare
   v_room public.alibi_rooms%rowtype;
   v_host public.alibi_players%rowtype;
   v_word text;
+  v_hint text;
   v_player_count integer;
   v_round integer;
 begin
@@ -159,14 +221,14 @@ begin
   if v_player_count < 3 then raise exception 'São necessários pelo menos 3 jogadores.'; end if;
   if p_impostors < 1 or p_impostors > v_player_count-2 then raise exception 'Quantidade de impostores inválida.'; end if;
   if p_category is null or p_category='Aleatória' then
-    select word,category into v_word,p_category from public.alibi_words order by random() limit 1;
+    select word,hint,category into v_word,v_hint,p_category from public.alibi_words order by random() limit 1;
   else
-    select word into v_word from public.alibi_words where category=p_category order by random() limit 1;
+    select word,hint into v_word,v_hint from public.alibi_words where category=p_category order by random() limit 1;
   end if;
   if v_word is null then raise exception 'Não há palavras cadastradas nessa categoria.'; end if;
   v_round := v_room.current_round + 1;
-  insert into public.alibi_round_assignments(room_id,round_no,player_id,word,is_impostor)
-    select v_room.id,v_round,p.id,v_word,
+  insert into public.alibi_round_assignments(room_id,round_no,player_id,word,hint,is_impostor)
+    select v_room.id,v_round,p.id,v_word,v_hint,
       p.id in (select id from public.alibi_players where room_id=v_room.id order by random() limit p_impostors)
     from public.alibi_players p where p.room_id=v_room.id;
   update public.alibi_players set ready_round=v_round-1 where room_id=v_room.id;
@@ -191,7 +253,9 @@ begin
     where room_id=v_room.id and round_no=v_room.current_round and player_id=v_player.id;
   if not found then raise exception 'Papel não encontrado para esta rodada.'; end if;
   return jsonb_build_object('is_impostor',v_assignment.is_impostor,
-    'word',case when v_assignment.is_impostor then null else v_assignment.word end);
+    'word',case when v_assignment.is_impostor then null else v_assignment.word end,
+    'hint',case when v_assignment.is_impostor then v_assignment.hint else null end,
+    'category',v_room.category);
 end; $$;
 
 create or replace function public.alibi_mark_seen(p_code text, p_token uuid)
