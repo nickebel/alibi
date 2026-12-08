@@ -129,6 +129,319 @@ set hint = case word
     else coalesce(hint, 'Pense em uma associação relacionada à palavra, sem descrevê-la diretamente.')
   end;
 
+
+-- Banco ampliado: temas de cultura pop e outras variedades.
+insert into public.alibi_words(category,word,hint) values
+('Animais','Girafa','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Pinguim','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Golfinho','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Coruja','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Canguru','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Tubarão','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Polvo','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Raposa','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Tartaruga','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Abelha','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Leão','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Elefante','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Lobo','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Panda','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Flamingo','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Camaleão','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Morcego','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Capivara','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Ornitorrinco','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Animais','Cavalo','Pense em uma referência ligada à natureza ou ao comportamento.'),
+('Comidas','Lasanha','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Brigadeiro','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Acarajé','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Pipoca','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Sushi','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Coxinha','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Tapioca','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Hambúrguer','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Feijoada','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Sorvete','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Pastel','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Churrasco','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Pudim','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Panqueca','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Pizza','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Paçoca','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Açaí','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Escondidinho','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Temaki','Pense em uma situação em que isso apareceria à mesa.'),
+('Comidas','Bolo de cenoura','Pense em uma situação em que isso apareceria à mesa.'),
+('Objetos','Guarda-chuva','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Abajur','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Relógio','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Tesoura','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Mochila','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Espelho','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Lanterna','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Câmera','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Garrafa','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Fone','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Teclado','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Controle remoto','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Ventilador','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Travesseiro','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Binóculo','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Microfone','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Skate','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Patins','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Carregador','Pense em um contexto cotidiano em que isso seria útil.'),
+('Objetos','Óculos','Pense em um contexto cotidiano em que isso seria útil.'),
+('Lugares','Biblioteca','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Aeroporto','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Praia','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Hospital','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Museu','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Cinema','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Floresta','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Estádio','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Castelo','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Escola','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Shopping','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Aquário','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Deserto','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Parque de diversões','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Restaurante','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Metrô','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Fazenda','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Ilha','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Parque aquático','Pense em uma ocasião em que alguém iria até lá.'),
+('Lugares','Hotel','Pense em uma ocasião em que alguém iria até lá.'),
+('Profissões','Astronauta','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Detetive','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Chef','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Bombeiro','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Arquiteto','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Mágico','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Fotógrafo','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Piloto','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Juiz','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Cientista','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Veterinário','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Dublador','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Jogador de futebol','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Youtuber','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Cantor','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Dançarino','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Jornalista','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Programador','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Ator','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Profissões','Mecânico','Pense em uma situação ou ambiente ligado a esse trabalho.'),
+('Videogames','Minecraft','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Fortnite','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Roblox','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Free Fire','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','GTA V','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','The Sims','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Mario Kart','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','The Legend of Zelda','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Sonic','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Pokémon','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','God of War','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Among Us','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Valorant','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','League of Legends','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Clash Royale','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Brawl Stars','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Terraria','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Stardew Valley','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Mortal Kombat','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Street Fighter','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','EA Sports FC','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Counter-Strike','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Overwatch','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Red Dead Redemption 2','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Videogames','Hollow Knight','Pense em alguma referência do universo dos jogos, sem tentar definir o título.'),
+('Famosos','Neymar','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Lionel Messi','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Cristiano Ronaldo','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Anitta','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Taylor Swift','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Beyoncé','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Rihanna','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Lady Gaga','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Ariana Grande','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Bruno Mars','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Shakira','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Bad Bunny','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Zendaya','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Tom Holland','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Dwayne Johnson','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Will Smith','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Keanu Reeves','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Pedro Pascal','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Jenna Ortega','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Ludmilla','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Iza','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Virginia Fonseca','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Ryan Gosling','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Sabrina Carpenter','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Famosos','Lewis Hamilton','É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'),
+('Desenhos e Animes','Bob Esponja','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Patrick Estrela','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Scooby-Doo','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Pica-Pau','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Tom e Jerry','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Homer Simpson','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Bart Simpson','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Hora de Aventura','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Finn','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Jake','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Steven Universo','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Rick Sanchez','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Naruto','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Goku','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Luffy','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Pikachu','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Tanjiro','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Nezuko','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Sailor Moon','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Doraemon','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Cebolinha','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Mônica','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Coragem, o Cão Covarde','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Ben 10','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Desenhos e Animes','Shrek','Pense em uma referência de um universo animado que muita gente conhece.'),
+('Filmes e Séries','Titanic','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Shrek','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Matrix','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Barbie','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Interestelar','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Avatar','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Toy Story','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Batman','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Coringa','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Frozen','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Harry Potter','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Jurassic Park','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Divertida Mente','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Homem-Aranha','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','O Rei Leão','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Stranger Things','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Wandinha','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Round 6','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','La Casa de Papel','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','The Office','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Breaking Bad','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Game of Thrones','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','The Last of Us','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Vingadores','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Filmes e Séries','Star Wars','Pense em uma história ou produção que já entrou no repertório popular.'),
+('Música','Taylor Swift','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Beyoncé','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Rihanna','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Anitta','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Bruno Mars','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','The Weeknd','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Adele','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Billie Eilish','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Michael Jackson','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Madonna','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Queen','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Linkin Park','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Coldplay','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Marília Mendonça','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Luan Santana','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Jorge e Mateus','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Matuê','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','MC Cabelinho','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Sabrina Carpenter','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Música','Rock in Rio','Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'),
+('Esportes','Futebol','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Vôlei','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Basquete','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Surfe','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Tênis','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Natação','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Boxe','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Skate','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Fórmula 1','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Ginástica artística','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Judô','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Handebol','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Rugby','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Ciclismo','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','MMA','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Badminton','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Críquete','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Atletismo','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Tênis de mesa','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Esportes','Beisebol','Pense em uma situação ligada a partidas, competições ou torcida.'),
+('Internet e Memes','Nazaré confusa','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Trollface','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Grumpy Cat','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Doge','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Rickroll','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Meme do caixão','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','É sobre isso','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Calma calabreso','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Caneta azul','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Já acabou, Jéssica?','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Meme do pavê','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Giga Chad','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','NPC','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Among Us sus','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','POV','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Dancinha do TikTok','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Meme do homem-aranha','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Internet e Memes','Distracted Boyfriend','Pense em algo que circula em vídeos, piadas ou conversas online.'),
+('Super-heróis','Superman','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Batman','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Mulher-Maravilha','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Homem-Aranha','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Deadpool','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Wolverine','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Pantera Negra','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Thor','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Hulk','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Homem de Ferro','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Capitão América','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Flash','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Aquaman','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Doutor Estranho','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Feiticeira Escarlate','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Lanterna Verde','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Demolidor','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Super-heróis','Tempestade','Pense em histórias de personagens extraordinários e grandes conflitos.'),
+('Mitologia','Zeus','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Poseidon','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Hades','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Atena','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Medusa','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Hércules','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Minotauro','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Fênix','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Thor','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Loki','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Odin','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Anúbis','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Ícaro','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Afrodite','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Kraken','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Mitologia','Cérbero','Pense em uma referência de lendas antigas e histórias fantásticas.'),
+('Jogos de tabuleiro','Banco Imobiliário','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Jogo da Vida','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Detetive','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Imagem & Ação','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Uno','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Xadrez','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Damas','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','War','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Dominó','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Batalha Naval','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Dixit','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Jenga','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Catan','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Ludo','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Cara a Cara','Pense em uma reunião de amigos em torno de uma mesa.'),
+('Jogos de tabuleiro','Quebra-cabeça','Pense em uma reunião de amigos em torno de uma mesa.')
+on conflict (category,word) do nothing;
+
 create or replace function public.alibi_create_room(p_name text, p_token uuid)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare
@@ -234,6 +547,77 @@ begin
   update public.alibi_rooms set phase='reveal',current_round=v_round,category=p_category where id=v_room.id;
   return jsonb_build_object('round',v_round,'phase','reveal');
 end; $$;
+
+create or replace function public.alibi_start_round_v2(
+  p_code text, p_token uuid, p_categories text[], p_custom_words text[], p_impostors integer
+)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_host public.alibi_players%rowtype;
+  v_word text;
+  v_category text;
+  v_hint text;
+  v_player_count integer;
+  v_round integer;
+  v_categories text[] := coalesce(p_categories, array[]::text[]);
+  v_custom_words text[] := coalesce(p_custom_words, array[]::text[]);
+begin
+  select r.* into v_room from public.alibi_rooms r
+    join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token for update of r;
+  if not found then raise exception 'Sala não encontrada.'; end if;
+  select * into v_host from public.alibi_players where room_id=v_room.id and token=p_token;
+  if not v_host.is_host then raise exception 'Somente o anfitrião pode iniciar a rodada.'; end if;
+  if v_room.phase not in ('waiting','results') then raise exception 'A rodada atual ainda não terminou.'; end if;
+  select count(*) into v_player_count from public.alibi_players where room_id=v_room.id;
+  if v_player_count < 3 then raise exception 'São necessários pelo menos 3 jogadores.'; end if;
+  if p_impostors < 1 or p_impostors > v_player_count-2 then raise exception 'Quantidade de impostores inválida.'; end if;
+  if cardinality(v_categories)=0 and cardinality(v_custom_words)=0 then
+    raise exception 'Escolha ao menos uma variedade ou adicione palavras personalizadas.';
+  end if;
+
+  with candidates as (
+    select w.word,w.category,w.hint
+      from public.alibi_words w
+      where w.category = any(v_categories)
+    union all
+    select distinct trim(custom_word),'Personalizadas'::text,null::text
+      from unnest(v_custom_words) as custom_words(custom_word)
+      where char_length(trim(custom_word)) between 2 and 80
+  )
+  select word,category,
+    coalesce(hint,
+      case category
+        when 'Videogames' then 'Pense em alguma referência do universo dos jogos, sem tentar definir o título.'
+        when 'Famosos' then 'É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'
+        when 'Desenhos e Animes' then 'Pense em uma referência de um universo animado que muita gente conhece.'
+        when 'Filmes e Séries' then 'Pense em uma história ou produção que já entrou no repertório popular.'
+        when 'Música' then 'Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'
+        when 'Esportes' then 'Pense em uma situação ligada a partidas, competições ou torcida.'
+        when 'Internet e Memes' then 'Pense em algo que circula em vídeos, piadas ou conversas online.'
+        when 'Super-heróis' then 'Pense em histórias de personagens extraordinários e grandes conflitos.'
+        when 'Mitologia' then 'Pense em uma referência de lendas antigas e histórias fantásticas.'
+        when 'Jogos de tabuleiro' then 'Pense em uma reunião de amigos em torno de uma mesa.'
+        when 'Personalizadas' then 'Pense em uma associação que tenha a ver com a palavra, sem descrevê-la literalmente.'
+        else 'Pense em uma associação que combine com esse assunto.'
+      end)
+    into v_word,v_category,v_hint
+    from candidates order by random() limit 1;
+
+  if v_word is null then raise exception 'Não encontrei palavras nas variedades escolhidas.'; end if;
+  v_round := v_room.current_round + 1;
+  insert into public.alibi_round_assignments(room_id,round_no,player_id,word,hint,is_impostor)
+    select v_room.id,v_round,p.id,v_word,v_hint,
+      p.id in (select id from public.alibi_players where room_id=v_room.id order by random() limit p_impostors)
+    from public.alibi_players p where p.room_id=v_room.id;
+  update public.alibi_players set ready_round=v_round-1 where room_id=v_room.id;
+  update public.alibi_rooms set phase='reveal',current_round=v_round,category=v_category where id=v_room.id;
+  return jsonb_build_object('round',v_round,'phase','reveal','category',v_category);
+end; $$;
+
+revoke all on function public.alibi_start_round_v2(text,uuid,text[],text[],integer) from public;
+grant execute on function public.alibi_start_round_v2(text,uuid,text[],text[],integer) to anon, authenticated;
 
 create or replace function public.alibi_my_assignment(p_code text, p_token uuid)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
