@@ -737,7 +737,9 @@ begin
   )
   select coalesce(jsonb_agg(jsonb_build_object('name',name,'count',votes) order by votes desc,name),'[]'::jsonb),
     coalesce(max(votes),0),
-    not exists(select 1 from counts c where c.is_impostor and c.votes=(select max(votes) from counts))
+    not exists(select 1 from counts c where c.votes=(select max(votes) from counts) and not c.is_impostor)
+    and exists(select 1 from counts c where c.votes=(select max(votes) from counts) and c.is_impostor)
+    and not exists(select 1 from counts c where c.is_impostor and c.votes<(select max(votes) from counts))
     into v_votes,v_max,v_group_won from counts;
   return jsonb_build_object('word',v_word,'category',v_room.category,'players',v_players,
     'votes',v_votes,'group_won',v_group_won);
