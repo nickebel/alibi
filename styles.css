@@ -160,3 +160,5 @@ button:disabled { opacity: .4; cursor: not-allowed; transform: none !important; 
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
