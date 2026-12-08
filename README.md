@@ -14,7 +14,7 @@ Aplicação web estática, em português, responsiva para celular e computador.
 - Campo de palavras personalizadas sem quantidade fixa de linhas, incluído no sorteio daquela partida.
 - Revelação individual e sigilosa, passando um único celular.
 - Pista contextual indireta para o impostor, sem entregar a palavra.
-- Lista inicial já preenchida com Nick, Abraão, Italo, Dirceu, Ellen, Gustavo e Celestino.
+- Lista fixa dos sete participantes (Nick, Abraão, Italo, Dirceu, Ellen, Gustavo e Celestino), todos selecionados inicialmente; basta desmarcar quem não estiver presente.
 - Discussão com temporizador.
 - Votação individual no mesmo aparelho.
 - Resultado com palavra, papéis e contagem de votos.
