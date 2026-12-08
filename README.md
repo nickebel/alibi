@@ -1,0 +1,69 @@
+# ÁLIBI
+
+**Ninguém é inocente.** Um jogo social de palavras, blefe e investigação.
+
+Aplicação web estática, em português, responsiva para celular e computador.
+
+## O que já existe
+
+### Modo presencial
+- Configuração de 3 a 16 jogadores por nome.
+- Escolha de impostores, deixando pelo menos 2 inocentes.
+- Categorias de palavras ou seleção aleatória.
+- Revelação individual e sigilosa, passando um único celular.
+- Discussão com temporizador.
+- Votação individual no mesmo aparelho.
+- Resultado com palavra, papéis e contagem de votos.
+
+O modo presencial roda no navegador e não precisa de conta ou conexão depois que os arquivos forem carregados.
+
+### Modo online
+A interface e as chamadas de sala estão implementadas. Para ativar partidas entre aparelhos, conecte um projeto Supabase:
+
+- Salas privadas com código de 5 caracteres.
+- Entrada de participantes pelo próprio celular ou computador.
+- Distribuição individual dos papéis.
+- Sincronização das etapas por consulta periódica ao banco.
+- Votos privados e revelação apenas no encerramento.
+
+As atribuições ficam em tabelas sem acesso direto pelo navegador. O cliente usa funções RPC com token individual; a função de atribuição retorna a palavra somente para quem não é impostor.
+
+## Publicar no GitHub Pages
+
+1. No GitHub, abra **Settings → Pages**.
+2. Em **Build and deployment**, selecione **Deploy from a branch**.
+3. Escolha a branch **main** e a pasta **/(root)**, depois salve.
+4. O site ficará disponível em https://nickebel.github.io/alibi/ após a publicação.
+
+## Ativar o modo online com Supabase
+
+1. Crie um projeto em https://supabase.com/.
+2. Abra **SQL Editor → New query**.
+3. Copie todo o conteúdo de supabase/schema.sql, execute e aguarde a confirmação.
+4. Em **Project Settings → API**, copie a **Project URL** e a chave **anon / publishable**. Não use service_role.
+5. Edite config.js e preencha:
+
+    window.ALIBI_CONFIG = {
+      supabaseUrl: "https://SEU-PROJETO.supabase.co",
+      supabaseAnonKey: "SUA_CHAVE_ANON"
+    };
+
+6. Faça commit e aguarde o GitHub Pages publicar a atualização.
+
+A chave anon/publishable é destinada ao cliente público. **Nunca coloque uma chave service_role no site.**
+
+## Estrutura
+
+- index.html — estrutura da página e bibliotecas.
+- styles.css — identidade visual escura, responsiva e acessível.
+- app.js — fluxo presencial e integração com as salas online.
+- config.js — configuração pública do Supabase.
+- favicon.svg — ícone do ÁLIBI.
+- supabase/schema.sql — tabelas, palavras e funções RPC.
+
+## Observações
+
+- O jogo presencial guarda o estado apenas na memória da aba. Atualizar ou fechar a página encerra a partida local.
+- O modo online depende da configuração do Supabase e de internet nos dispositivos.
+- O código da sala e o token de sessão são credenciais de acesso à partida. Não compartilhe o token de ninguém.
+- O banco não fornece leitura direta das tabelas para anon/authenticated; as operações passam pelas funções RPC do schema.
