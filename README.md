@@ -9,7 +9,9 @@ Aplicação web estática, em português, responsiva para celular e computador.
 ### Modo presencial
 - Configuração de 3 a 16 jogadores por nome.
 - Escolha de impostores, deixando pelo menos 2 inocentes.
-- Categorias de palavras ou seleção aleatória.
+- 15 variedades com mais de 300 palavras e referências: animais, comidas, objetos, lugares, profissões, videogames, famosos, desenhos e animes, filmes e séries, música, esportes, memes, super-heróis, mitologia e jogos de tabuleiro.
+- Seleção de várias categorias ao mesmo tempo ou mistura de todas.
+- Campo de palavras personalizadas sem quantidade fixa de linhas, incluído no sorteio daquela partida.
 - Revelação individual e sigilosa, passando um único celular.
 - Pista contextual indireta para o impostor, sem entregar a palavra.
 - Lista inicial já preenchida com Nick, Abraão, Italo, Dirceu, Ellen, Gustavo e Celestino.
@@ -20,11 +22,12 @@ Aplicação web estática, em português, responsiva para celular e computador.
 O site inclui um service worker e um manifesto instalável. Depois da primeira visita com internet e do cache inicial dos arquivos, o modo presencial pode ser aberto offline; ele não precisa de conta.
 
 ### Modo online
-A interface e as chamadas de sala estão implementadas. Para ativar partidas entre aparelhos, conecte um projeto Supabase:
+A interface e as chamadas de sala estão implementadas. Para ativar partidas entre aparelhos, conecte um projeto Supabase. O sorteio online usa a função alibi_start_round_v2, que aceita diversas categorias e palavras personalizadas:
 
 - Salas privadas com código de 5 caracteres.
 - Entrada de participantes pelo próprio celular ou computador.
-- Distribuição individual dos papéis.
+- Distribuição individual dos papéis a partir de várias categorias escolhidas pelo anfitrião.
+- Palavras personalizadas enviadas pelo anfitrião e usadas apenas naquela rodada.
 - Pista secreta e contextual entregue somente ao impostor.
 - Sincronização das etapas por consulta periódica ao banco.
 - Votos privados e revelação apenas no encerramento.
