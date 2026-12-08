@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b090d">
+  <meta name="description" content="ÁLIBI — um jogo de palavras, blefe e desconfiança. Descubra quem não sabe a palavra.">
+  <title>ÁLIBI — Ninguém é inocente.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-action="home" aria-label="ÁLIBI, página inicial">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>ÁLIBI<span class="brand-period">.</span></span>
+    </a>
+    <span class="topbar-tag"><span class="status-dot"></span> JOGO DE DESCONFIANÇA</span>
+  </header>
+
+  <main id="app" class="app-shell" aria-live="polite">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> UM JOGO DE BLEFE E INTUIÇÃO</div>
+        <h1>Todos sabem.<br><em>Um não.</em></h1>
+        <p class="hero-description">Uma palavra. Uma pessoa infiltrada. Descubra quem está fingindo saber.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" data-action="local-setup">Jogar presencialmente <span aria-hidden="true">↗</span></button>
+          <button class="button button-secondary" data-action="online-menu">Jogar online <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-footnote"><span class="lock-icon">⌑</span> Segredos individuais. Suspeitas coletivas.</div>
+      </div>
+      <div class="hero-art" aria-label="Símbolo abstrato de investigação">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="red-glow"></div>
+        <div class="eye-symbol"><span></span></div>
+        <div class="art-cross cross-one"></div><div class="art-cross cross-two"></div>
+        <div class="art-label label-top">CASO Nº 001</div>
+        <div class="art-label label-bottom">IDENTIDADE DESCONHECIDA</div>
+      </div>
+    </section>
+    <section class="feature-strip">
+      <div><span class="feature-number">01</span><span><b>Receba sua palavra</b><small>Ou descubra que é o impostor.</small></span></div>
+      <div><span class="feature-number">02</span><span><b>Convença os outros</b><small>Dê pistas sem entregar demais.</small></span></div>
+      <div><span class="feature-number">03</span><span><b>Encontre o infiltrado</b><small>Discuta, vote e revele a verdade.</small></span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>ÁLIBI © <span id="year"></span></span>
+    <span>NINGUÉM É INOCENTE.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
