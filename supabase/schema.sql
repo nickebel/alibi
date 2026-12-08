@@ -596,6 +596,7 @@ begin
         when 'Música' then 'Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'
         when 'Esportes' then 'Pense em uma situação ligada a partidas, competições ou torcida.'
         when 'Internet e Memes' then 'Pense em algo que circula em vídeos, piadas ou conversas online.'
+        when 'Memes atuais (TikTok e X)' then 'Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'
         when 'Super-heróis' then 'Pense em histórias de personagens extraordinários e grandes conflitos.'
         when 'Mitologia' then 'Pense em uma referência de lendas antigas e histórias fantásticas.'
         when 'Jogos de tabuleiro' then 'Pense em uma reunião de amigos em torno de uma mesa.'
@@ -852,6 +853,7 @@ begin
         when 'Música' then 'Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'
         when 'Esportes' then 'Pense em uma situação ligada a partidas, competições ou torcida.'
         when 'Internet e Memes' then 'Pense em algo que circula em vídeos, piadas ou conversas online.'
+        when 'Memes atuais (TikTok e X)' then 'Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'
         when 'Super-heróis' then 'Pense em histórias de personagens extraordinários e grandes conflitos.'
         when 'Mitologia' then 'Pense em uma referência de lendas antigas e histórias fantásticas.'
         when 'Jogos de tabuleiro' then 'Pense em uma reunião de amigos em torno de uma mesa.'
@@ -1106,35 +1108,33 @@ grant execute on function public.alibi_submit_vote(text,uuid,uuid) to anon, auth
 grant execute on function public.alibi_resolve_vote(text,uuid) to anon, authenticated;
 grant execute on function public.alibi_results(text,uuid) to anon, authenticated;
 
+delete from public.alibi_words where category in ('Memes brasileiros','Memes atuais (TikTok e X)');
+
 insert into public.alibi_words(category,word,hint) values
-('Memes brasileiros','É verdade esse bilete','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Lá ele','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Bora Bill','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Receba!','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','O pai tá on','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Calma, calabreso','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Caneta azul','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Já acabou, Jéssica?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Que Xou da Xuxa é esse?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','TÁ PEGANDO FOGO, BICHO!','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','O miserável é um gênio','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','É o quê, rapaz?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Olha o gás','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Reage, mulher','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Aham, Claudia, senta lá','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Não tankei','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Vai dar namoro','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Chama no probleminha','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Tome-lhe','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Sextou, bebê','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Vapo, vapo','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Meteu essa?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','É sobre isso','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Faz o L','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Que deselegante','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Pior que é verdade','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Eu sou rica','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Acorda, Pedrinho','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Bora, fi do Bill','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
-('Memes brasileiros','Que isso, meu filho, calma!','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.')
+('Memes atuais (TikTok e X)','Morango Cravejado','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Moranguete','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Abacatudo','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Bananildo','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Memes do Haaland','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Haaland e Vini Jr. em As Branquelas','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Doobie Scoot Canoe','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','2026 é o novo 2016','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Six Seven','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Passinho do Jamal','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Se toca, Babu!','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Panquequinha de banana','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Risada da Sarah Andrade','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Endrickfobia','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Será?','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Caldo das amigas em Copacabana','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Juliana Paes esperando a nota','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Samba culposo','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Amei, amei','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Deslumbrante, criativa, marcante, curiosa','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Aproveita que eu tô brigado','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Inimigos do desemprego','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Look pra festa no bar do Marcelo','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','O que tem no carro? O Pingo Doce','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Explode!','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.'),
+('Memes atuais (TikTok e X)','Dua Lipa ganha tudo em triplo','Pense em uma trend, frase ou personagem que circulou em vídeos curtos e posts e virou referência compartilhada.')
 on conflict(category,word) do update set hint=excluded.hint;
