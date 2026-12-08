@@ -9,7 +9,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const initial=s=>(s||"?").trim()[0].toUpperCase();
 function categoryMarkup(prefix){return '<div class="category-picker"><div class="category-picker-top"><span>ESCOLHA UMA OU MAIS VARIEDADES</span><button type="button" class="text-button" data-a="all-categories" data-prefix="'+prefix+'">Desmarcar tudo</button></div><div class="category-grid">'+Object.keys(cats).map(c=>'<label class="category-chip"><input type="checkbox" name="'+prefix+'" value="'+esc(c)+'" checked><span>'+esc(c)+'</span></label>').join("")+'</div></div>'}
 function selectedCategories(prefix){return [...document.querySelectorAll('input[name="'+prefix+'"]:checked')].map(x=>x.value)}
-function customWords(id){return v(id).split(/[\\r\\n,;]+/).map(x=>x.trim()).filter(x=>x.length>1).filter((x,i,a)=>a.findIndex(y=>y.toLocaleLowerCase("pt-BR")===x.toLocaleLowerCase("pt-BR"))===i)}
+function customWords(id){return v(id).replaceAll(";",",").split(String.fromCharCode(10)).flatMap(line=>line.split(",")).map(x=>x.trim()).filter(x=>x.length>1).filter((x,i,all)=>all.findIndex(y=>y.toLocaleLowerCase("pt-BR")===x.toLocaleLowerCase("pt-BR"))===i)}
 
 let g=null, sb=null, room=null, poll=null, voted=false, clock=null, phaseRendered="", lobbyCount=-1;
 const stop=()=>{clearInterval(poll);clearInterval(clock);poll=clock=null};
@@ -19,7 +19,7 @@ function error(m){let e=document.getElementById("err");if(e)e.innerHTML='<div cl
 const v=id=>document.getElementById(id)?.value||"";
 function homePage(){room=null;g=null;phaseRendered="";lobbyCount=-1;render(home)}
 function setup(){
-const body='<form id="local" class="panel"><label class="field"><span class="field-label">JOGADORES</span><textarea class="textarea" id="names">Nick\\nAbraão\\nItalo\\nDirceu\\nEllen\\nGustavo\\nCelestino</textarea></label>'+
+const body='<form id="local" class="panel"><label class="field"><span class="field-label">JOGADORES</span><textarea class="textarea" id="names">'+esc(friends.join(String.fromCharCode(10)))+'</textarea></label>'+
 '<label class="field"><span class="field-label">IMPOSTORES</span><select class="select" id="nimp"><option>1</option><option>2</option><option>3</option></select></label>'+
 '<div class="field"><span class="field-label">VARIEDADES DE PALAVRAS</span>'+categoryMarkup("local-category")+'</div>'+
 '<label class="field"><span class="field-label">PALAVRAS PERSONALIZADAS (OPCIONAL)</span><textarea class="textarea" id="local-custom" placeholder="Uma palavra ou nome por linha..."></textarea><span class="field-note">Adicione personagens, pessoas, jogos ou referências do grupo. Não há um número fixo de linhas.</span></label>'+
