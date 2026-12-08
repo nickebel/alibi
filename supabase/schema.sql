@@ -792,3 +792,349 @@ grant execute on function public.alibi_submit_vote(text,uuid,uuid) to anon, auth
 grant execute on function public.alibi_results(text,uuid) to anon, authenticated;
 grant execute on function public.alibi_leave_room(text,uuid) to anon, authenticated;
 
+
+
+-- ÁLIBI · eliminações sucessivas dentro da mesma rodada
+alter table public.alibi_players add column if not exists is_eliminated boolean not null default false;
+alter table public.alibi_rooms add column if not exists elimination_no integer not null default 1;
+alter table public.alibi_rooms add column if not exists last_eliminated_player_id uuid;
+alter table public.alibi_rooms add column if not exists last_vote_tied boolean not null default false;
+alter table public.alibi_rooms add column if not exists winner text;
+alter table public.alibi_votes add column if not exists vote_no integer not null default 1;
+alter table public.alibi_votes drop constraint if exists alibi_votes_pkey;
+alter table public.alibi_votes add constraint alibi_votes_pkey primary key(room_id,round_no,vote_no,voter_id);
+
+create or replace function public.alibi_start_round_v2(
+  p_code text, p_token uuid, p_categories text[], p_custom_words text[], p_impostors integer
+)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_host public.alibi_players%rowtype;
+  v_word text;
+  v_category text;
+  v_hint text;
+  v_player_count integer;
+  v_round integer;
+  v_categories text[] := coalesce(p_categories, array[]::text[]);
+  v_custom_words text[] := coalesce(p_custom_words, array[]::text[]);
+begin
+  select r.* into v_room from public.alibi_rooms r
+    join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token for update of r;
+  if not found then raise exception 'Sala não encontrada.'; end if;
+  select * into v_host from public.alibi_players where room_id=v_room.id and token=p_token;
+  if not v_host.is_host then raise exception 'Somente o anfitrião pode iniciar a rodada.'; end if;
+  if v_room.phase not in ('waiting','results') then raise exception 'A rodada atual ainda não terminou.'; end if;
+  select count(*) into v_player_count from public.alibi_players where room_id=v_room.id;
+  if v_player_count < 3 then raise exception 'São necessários pelo menos 3 jogadores.'; end if;
+  if p_impostors < 1 or p_impostors > v_player_count-2 then raise exception 'Quantidade de impostores inválida.'; end if;
+  if cardinality(v_categories)=0 and cardinality(v_custom_words)=0 then
+    raise exception 'Escolha ao menos uma variedade ou adicione palavras personalizadas.';
+  end if;
+
+  with candidates as (
+    select w.word,w.category,w.hint
+      from public.alibi_words w
+      where w.category = any(v_categories)
+    union all
+    select distinct trim(custom_word),'Personalizadas'::text,null::text
+      from unnest(v_custom_words) as custom_words(custom_word)
+      where char_length(trim(custom_word)) between 2 and 80
+  )
+  select word,category,
+    coalesce(hint,
+      case category
+        when 'Videogames' then 'Pense em alguma referência do universo dos jogos, sem tentar definir o título.'
+        when 'Famosos' then 'É um nome conhecido que pode surgir em conversas sobre entretenimento ou atualidades.'
+        when 'Desenhos e Animes' then 'Pense em uma referência de um universo animado que muita gente conhece.'
+        when 'Filmes e Séries' then 'Pense em uma história ou produção que já entrou no repertório popular.'
+        when 'Música' then 'Pense em algo que pode aparecer em playlists, shows ou conversas sobre música.'
+        when 'Esportes' then 'Pense em uma situação ligada a partidas, competições ou torcida.'
+        when 'Internet e Memes' then 'Pense em algo que circula em vídeos, piadas ou conversas online.'
+        when 'Super-heróis' then 'Pense em histórias de personagens extraordinários e grandes conflitos.'
+        when 'Mitologia' then 'Pense em uma referência de lendas antigas e histórias fantásticas.'
+        when 'Jogos de tabuleiro' then 'Pense em uma reunião de amigos em torno de uma mesa.'
+        when 'Personalizadas' then 'Pense em uma associação que tenha a ver com a palavra, sem descrevê-la literalmente.'
+        else 'Pense em uma associação que combine com esse assunto.'
+      end)
+    into v_word,v_category,v_hint
+    from candidates order by random() limit 1;
+
+  if v_word is null then raise exception 'Não encontrei palavras nas variedades escolhidas.'; end if;
+  v_round := v_room.current_round + 1;
+  insert into public.alibi_round_assignments(room_id,round_no,player_id,word,hint,is_impostor)
+    select v_room.id,v_round,p.id,v_word,v_hint,
+      p.id in (select id from public.alibi_players where room_id=v_room.id order by random() limit p_impostors)
+    from public.alibi_players p where p.room_id=v_room.id;
+  update public.alibi_players set ready_round=v_round-1, is_eliminated=false where room_id=v_room.id;
+  update public.alibi_rooms set phase='reveal',current_round=v_round,category=v_category,
+    elimination_no=1,last_eliminated_player_id=null,last_vote_tied=false,winner=null where id=v_room.id;
+  return jsonb_build_object('round',v_round,'phase','reveal','category',v_category);
+end; $$;
+
+
+create or replace function public.alibi_room_snapshot(p_code text, p_token uuid)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_me public.alibi_players%rowtype;
+  v_players jsonb;
+  v_count integer;
+  v_alive integer;
+  v_has_voted boolean := false;
+  v_last_name text;
+  v_last_is_impostor boolean;
+begin
+  select r.* into v_room from public.alibi_rooms r
+    join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token;
+  if not found then raise exception 'Sessão inválida ou sala encerrada.'; end if;
+  select * into v_me from public.alibi_players where room_id=v_room.id and token=p_token;
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id',p.id,'name',p.name,'is_host',p.is_host,'is_eliminated',p.is_eliminated,
+      'is_impostor',case when p.is_eliminated then a.is_impostor else null end
+    ) order by p.joined_at), '[]'::jsonb)
+    into v_players
+    from public.alibi_players p
+    left join public.alibi_round_assignments a
+      on a.room_id=v_room.id and a.round_no=v_room.current_round and a.player_id=p.id
+    where p.room_id=v_room.id;
+  select count(*) into v_alive from public.alibi_players
+    where room_id=v_room.id and not is_eliminated;
+  select count(*) into v_count
+    from public.alibi_votes v join public.alibi_players p on p.id=v.voter_id
+    where v.room_id=v_room.id and v.round_no=v_room.current_round
+      and v.vote_no=v_room.elimination_no and not p.is_eliminated;
+  select exists(select 1 from public.alibi_votes
+    where room_id=v_room.id and round_no=v_room.current_round
+      and vote_no=v_room.elimination_no and voter_id=v_me.id)
+    into v_has_voted;
+  if v_room.last_eliminated_player_id is not null then
+    select p.name,a.is_impostor into v_last_name,v_last_is_impostor
+      from public.alibi_players p
+      left join public.alibi_round_assignments a
+        on a.room_id=v_room.id and a.round_no=v_room.current_round and a.player_id=p.id
+      where p.id=v_room.last_eliminated_player_id and p.room_id=v_room.id;
+  end if;
+  return jsonb_build_object(
+    'code',v_room.code,'phase',v_room.phase,'current_round',v_room.current_round,
+    'players',v_players,'vote_count',v_count,'alive_count',v_alive,'has_voted',v_has_voted,
+    'has_seen',(v_me.ready_round=v_room.current_round),'me_eliminated',v_me.is_eliminated,
+    'elimination_no',v_room.elimination_no,'last_eliminated_name',v_last_name,
+    'last_eliminated_is_impostor',v_last_is_impostor,'last_vote_tied',v_room.last_vote_tied
+  );
+end; $$;
+
+create or replace function public.alibi_set_phase(p_code text, p_token uuid, p_phase text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_host public.alibi_players%rowtype;
+  v_players integer;
+begin
+  select r.* into v_room from public.alibi_rooms r join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token for update of r;
+  if not found then raise exception 'Sala não encontrada.'; end if;
+  select * into v_host from public.alibi_players where room_id=v_room.id and token=p_token;
+  if not v_host.is_host then raise exception 'Somente o anfitrião pode alterar a etapa.'; end if;
+  if p_phase='voting' and v_room.phase='discussion' then
+    select count(*) into v_players from public.alibi_players where room_id=v_room.id and not is_eliminated;
+    if v_players < 2 then raise exception 'Não há jogadores suficientes para uma nova votação.'; end if;
+    update public.alibi_rooms set phase='voting' where id=v_room.id;
+  elsif p_phase='waiting' and v_room.phase='results' then
+    update public.alibi_rooms set phase='waiting' where id=v_room.id;
+  else
+    raise exception 'Transição de etapa inválida.';
+  end if;
+  return jsonb_build_object('phase',p_phase);
+end; $$;
+
+create or replace function public.alibi_submit_vote(p_code text, p_token uuid, p_target uuid)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_voter public.alibi_players%rowtype;
+begin
+  select r.* into v_room from public.alibi_rooms r join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token for update of r;
+  if not found or v_room.phase <> 'voting' then raise exception 'A votação não está aberta.'; end if;
+  select * into v_voter from public.alibi_players where room_id=v_room.id and token=p_token;
+  if v_voter.is_eliminated then raise exception 'Jogadores eliminados não podem votar.'; end if;
+  if not exists(select 1 from public.alibi_players where id=p_target and room_id=v_room.id and not is_eliminated) then
+    raise exception 'O jogador escolhido não está mais na partida.'; end if;
+  if v_voter.id=p_target then raise exception 'Você não pode votar em si mesmo.'; end if;
+  insert into public.alibi_votes(room_id,round_no,vote_no,voter_id,target_id)
+    values(v_room.id,v_room.current_round,v_room.elimination_no,v_voter.id,p_target)
+    on conflict(room_id,round_no,vote_no,voter_id) do update
+      set target_id=excluded.target_id,created_at=now();
+  return jsonb_build_object('saved',true);
+end; $$;
+
+create or replace function public.alibi_resolve_vote(p_code text, p_token uuid)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_host public.alibi_players%rowtype;
+  v_alive integer;
+  v_votes integer;
+  v_top_count integer;
+  v_max_votes integer;
+  v_eliminated uuid;
+  v_name text;
+  v_is_impostor boolean;
+  v_remaining_impostors integer;
+  v_remaining_innocents integer;
+  v_winner text;
+begin
+  select r.* into v_room from public.alibi_rooms r
+    join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token for update of r;
+  if not found then raise exception 'Sala não encontrada.'; end if;
+  select * into v_host from public.alibi_players where room_id=v_room.id and token=p_token;
+  if not v_host.is_host then raise exception 'Somente o anfitrião pode revelar a eliminação.'; end if;
+  if v_room.phase <> 'voting' then raise exception 'A votação não está aberta.'; end if;
+  select count(*) into v_alive from public.alibi_players where room_id=v_room.id and not is_eliminated;
+  select count(*) into v_votes from public.alibi_votes v
+    join public.alibi_players p on p.id=v.voter_id
+    where v.room_id=v_room.id and v.round_no=v_room.current_round
+      and v.vote_no=v_room.elimination_no and not p.is_eliminated;
+  if v_votes <> v_alive then raise exception 'Aguarde todos os jogadores ativos votarem.'; end if;
+
+  with tally as (
+    select p.id,count(v.voter_id)::integer as votes
+      from public.alibi_players p
+      left join public.alibi_votes v on v.room_id=v_room.id and v.round_no=v_room.current_round
+        and v.vote_no=v_room.elimination_no and v.voter_id=p.id
+      where p.room_id=v_room.id and not p.is_eliminated
+      group by p.id
+  )
+  select max(votes),count(*) filter(where votes=(select max(votes) from tally))
+    into v_max_votes,v_top_count from tally;
+  if v_top_count <> 1 then
+    update public.alibi_rooms set phase='discussion',elimination_no=elimination_no+1,
+      last_eliminated_player_id=null,last_vote_tied=true,winner=null where id=v_room.id;
+    return jsonb_build_object('tie',true,'phase','discussion');
+  end if;
+
+  with tally as (
+    select p.id,count(v.voter_id)::integer as votes
+      from public.alibi_players p
+      left join public.alibi_votes v on v.room_id=v_room.id and v.round_no=v_room.current_round
+        and v.vote_no=v_room.elimination_no and v.voter_id=p.id
+      where p.room_id=v_room.id and not p.is_eliminated group by p.id
+  )
+  select id into v_eliminated from tally where votes=v_max_votes limit 1;
+  select name into v_name from public.alibi_players where id=v_eliminated;
+  select is_impostor into v_is_impostor from public.alibi_round_assignments
+    where room_id=v_room.id and round_no=v_room.current_round and player_id=v_eliminated;
+  update public.alibi_players set is_eliminated=true where id=v_eliminated and room_id=v_room.id;
+
+  select count(*) filter(where a.is_impostor),count(*) filter(where not a.is_impostor)
+    into v_remaining_impostors,v_remaining_innocents
+    from public.alibi_players p
+    join public.alibi_round_assignments a on a.room_id=v_room.id
+      and a.round_no=v_room.current_round and a.player_id=p.id
+    where p.room_id=v_room.id and not p.is_eliminated;
+  if v_remaining_impostors=0 then v_winner='group';
+  elsif v_remaining_impostors>=v_remaining_innocents then v_winner='impostors';
+  else v_winner=null;
+  end if;
+  update public.alibi_rooms set
+    phase=case when v_winner is null then 'discussion' else 'results' end,
+    elimination_no=elimination_no+1,last_eliminated_player_id=v_eliminated,
+    last_vote_tied=false,winner=v_winner
+    where id=v_room.id;
+  return jsonb_build_object('tie',false,'eliminated_id',v_eliminated,'eliminated_name',v_name,
+    'eliminated_is_impostor',v_is_impostor,'winner',v_winner,
+    'phase',case when v_winner is null then 'discussion' else 'results' end);
+end; $$;
+
+create or replace function public.alibi_results(p_code text, p_token uuid)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_word text;
+  v_players jsonb;
+  v_votes jsonb;
+  v_last_name text;
+  v_last_is_impostor boolean;
+begin
+  select r.* into v_room from public.alibi_rooms r join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token;
+  if not found or v_room.phase <> 'results' then raise exception 'O resultado ainda não foi liberado.'; end if;
+  select word into v_word from public.alibi_round_assignments
+    where room_id=v_room.id and round_no=v_room.current_round limit 1;
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id',p.id,'name',p.name,'is_impostor',a.is_impostor,'is_eliminated',p.is_eliminated
+    ) order by p.joined_at),'[]'::jsonb)
+    into v_players from public.alibi_players p join public.alibi_round_assignments a
+      on a.player_id=p.id and a.room_id=v_room.id and a.round_no=v_room.current_round
+    where p.room_id=v_room.id;
+  select coalesce(jsonb_agg(jsonb_build_object('name',t.name,'count',t.votes)
+    order by t.votes desc,t.name),'[]'::jsonb)
+    into v_votes from (
+      select p.name,count(v.voter_id)::integer as votes
+      from public.alibi_players p
+      left join public.alibi_votes v on v.target_id=p.id and v.room_id=v_room.id
+        and v.round_no=v_room.current_round and v.vote_no=v_room.elimination_no-1
+      where p.room_id=v_room.id group by p.id,p.name
+    ) t;
+  if v_room.last_eliminated_player_id is not null then
+    select p.name,a.is_impostor into v_last_name,v_last_is_impostor
+      from public.alibi_players p join public.alibi_round_assignments a
+        on a.player_id=p.id and a.room_id=v_room.id and a.round_no=v_room.current_round
+      where p.id=v_room.last_eliminated_player_id;
+  end if;
+  return jsonb_build_object('word',v_word,'category',v_room.category,'players',v_players,
+    'votes',v_votes,'winner',v_room.winner,'group_won',(v_room.winner='group'),
+    'impostors_won',(v_room.winner='impostors'),'last_eliminated_name',v_last_name,
+    'last_eliminated_is_impostor',v_last_is_impostor);
+end; $$;
+
+revoke all on function public.alibi_room_snapshot(text,uuid) from public;
+revoke all on function public.alibi_start_round_v2(text,uuid,text[],text[],integer) from public;
+revoke all on function public.alibi_set_phase(text,uuid,text) from public;
+revoke all on function public.alibi_submit_vote(text,uuid,uuid) from public;
+revoke all on function public.alibi_resolve_vote(text,uuid) from public;
+revoke all on function public.alibi_results(text,uuid) from public;
+
+grant execute on function public.alibi_room_snapshot(text,uuid) to anon, authenticated;
+grant execute on function public.alibi_start_round_v2(text,uuid,text[],text[],integer) to anon, authenticated;
+grant execute on function public.alibi_set_phase(text,uuid,text) to anon, authenticated;
+grant execute on function public.alibi_submit_vote(text,uuid,uuid) to anon, authenticated;
+grant execute on function public.alibi_resolve_vote(text,uuid) to anon, authenticated;
+grant execute on function public.alibi_results(text,uuid) to anon, authenticated;
+
+insert into public.alibi_words(category,word,hint) values
+('Memes brasileiros','É verdade esse bilete','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Lá ele','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Bora Bill','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Receba!','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','O pai tá on','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Calma, calabreso','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Caneta azul','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Já acabou, Jéssica?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Que Xou da Xuxa é esse?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','TÁ PEGANDO FOGO, BICHO!','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','O miserável é um gênio','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','É o quê, rapaz?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Olha o gás','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Reage, mulher','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Aham, Claudia, senta lá','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Não tankei','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Vai dar namoro','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Chama no probleminha','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Tome-lhe','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Sextou, bebê','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Vapo, vapo','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Meteu essa?','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','É sobre isso','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Faz o L','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Que deselegante','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Pior que é verdade','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Eu sou rica','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Acorda, Pedrinho','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Bora, fi do Bill','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.'),
+('Memes brasileiros','Que isso, meu filho, calma!','Pense em uma frase, cena ou personagem que viralizou no humor brasileiro.')
+on conflict(category,word) do update set hint=excluded.hint;
