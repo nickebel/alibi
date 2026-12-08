@@ -11,7 +11,7 @@ const initial=s=>(s||"?").trim()[0].toUpperCase(), catOpts=()=>'<option>Aleatór
 let g=null, sb=null, room=null, poll=null, voted=false, clock=null, phaseRendered="", lobbyCount=-1;
 const stop=()=>{clearInterval(poll);clearInterval(clock);poll=clock=null};
 function render(h,keep=false){if(!keep)stop();app.innerHTML=h;scrollTo({top:0,behavior:"smooth"})}
-function shell(k,t,d,b){return '<section class="screen"><button class="back-link" data-a="home">← VOLTAR AO INÍCIO</button><div class="kicker">'+k+'</div><h1 class="page-title">'+t+'</h1><p class="page-subtitle">'+d+'</p>'+b+'</section>'}
+function shell(k,t,d,b){return '<section class="screen"><button class="back-link" data-a="'+(room?"back-room":"home")+'">'+(room?"← VOLTAR À SALA":"← VOLTAR AO INÍCIO")+'</button><div class="kicker">'+k+'</div><h1 class="page-title">'+t+'</h1><p class="page-subtitle">'+d+'</p>'+b+'</section>'}
 function error(m){let e=document.getElementById("err");if(e)e.innerHTML='<div class="error">'+esc(m)+'</div>'}
 const v=id=>document.getElementById(id)?.value||"";
 function homePage(){room=null;g=null;phaseRendered="";lobbyCount=-1;render(home)}
@@ -50,8 +50,8 @@ function onlineForm(join){if(!client())return configure();render(shell(join?"ENT
 <label class="field"><span class="field-label">SEU NOME</span><input class="input" id="oname" maxlength="18" required></label><div id="err"></div><button class="button button-primary button-full">${join?"Entrar":"Criar sala"} ↗</button></form>`))}
 async function rpc(fn,args){let {data,error}=await client().rpc(fn,args);if(error)throw error;return data}
 const token=()=>crypto.randomUUID();
-async function createRoom(name){let t=token(),d=await rpc("alibi_create_room",{p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:true};voted=false;phaseRendered="";lobbyCount=-1;openRoom()}
-async function joinRoom(code,name){let t=token(),d=await rpc("alibi_join_room",{p_code:code,p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:false};voted=false;phaseRendered="";lobbyCount=-1;openRoom()}
+async function createRoom(name){let t=token(),d=await rpc("alibi_create_room",{p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:true};sessionStorage.setItem("alibi-room",JSON.stringify(room));voted=false;phaseRendered="";lobbyCount=-1;openRoom()}
+async function joinRoom(code,name){let t=token(),d=await rpc("alibi_join_room",{p_code:code,p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:false};sessionStorage.setItem("alibi-room",JSON.stringify(room));voted=false;phaseRendered="";lobbyCount=-1;openRoom()}
 const snap=()=>rpc("alibi_room_snapshot",{p_code:room.code,p_token:room.token});
 async function openRoom(){render('<div class="loading"><span class="spinner"></span> Conectando à sala...</div>',true);await refresh();poll=setInterval(refresh,2500)}
 function rows(ps){return '<div class="player-list">'+ps.map(p=>'<div class="player-row"><span>'+esc(p.name)+'</span><small>'+(p.is_host?"ANFITRIÃO":"JOGADOR")+'</small></div>').join("")+'</div>'}
@@ -67,7 +67,7 @@ let ps=d.players.filter(p=>p.id!==room.id);render(shell("VOTAÇÃO SECRETA","Esc
 async function onlineResult(){let d=await rpc("alibi_results",{p_code:room.code,p_token:room.token});render(shell("CASO ENCERRADO",d.group_won?"O impostor foi descoberto.":"O impostor escapou.",d.group_won?"O grupo venceu.":"O impostor venceu.",`<div class="panel"><div class="secret-card"><div class="secret-overline">A PALAVRA ERA</div><h2 class="secret-word">${esc(d.word)}</h2></div><div class="divider"></div>${d.players.map(p=>'<div class="player-row"><span>'+esc(p.name)+'</span><span class="pill">'+(p.is_impostor?"IMPOSTOR":"INOCENTE")+'</span></div>').join("")}${d.votes.map(x=>'<div class="player-row"><span>'+esc(x.name)+'</span><b>'+x.count+' votos</b></div>').join("")}${room.host?'<button class="button button-primary button-full" data-a="new">Nova rodada ↗</button>':''}</div>`),true)}
 async function phase(p){await rpc("alibi_set_phase",{p_code:room.code,p_token:room.token,p_phase:p});await refresh()}
 document.addEventListener("click",async e=>{let b=e.target.closest("[data-a]");if(!b)return;let a=b.dataset.a;try{
-if(a==="home")homePage();else if(a==="local-setup")setup();else if(a==="online-menu")onlineMenu();else if(a==="create")onlineForm(false);else if(a==="join")onlineForm(true);
+if(a==="home")homePage();else if(a==="back-room")await refresh();else if(a==="local-setup")setup();else if(a==="online-menu")onlineMenu();else if(a==="create")onlineForm(false);else if(a==="join")onlineForm(true);
 else if(a==="show"){g.shown=true;reveal()}else if(a==="next"){g.i++;g.shown=false;if(g.i===g.players.length)discuss();else reveal()}
 else if(a==="vote"){g.vi=0;g.votes=[];voting()}else if(a==="pick"){g.pick=+b.dataset.id;document.querySelectorAll(".vote-option").forEach(x=>x.classList.toggle("selected",+x.dataset.id===g.pick));document.getElementById("send").disabled=false}
 else if(a==="send"&&!room){g.votes.push(g.pick);g.vi++;g.pick=null;voting()}else if(a==="again")start(g.players.map(p=>p.name),g.imps.size,g.cat);
@@ -76,7 +76,8 @@ else if(a==="start"){await rpc("alibi_start_round",{p_code:room.code,p_token:roo
 else if(a==="seen"){await rpc("alibi_mark_seen",{p_code:room.code,p_token:room.token});await refresh()}else if(a==="openvote")await phase("voting");
 else if(a==="choose"){document.querySelectorAll(".vote-option").forEach(x=>x.classList.toggle("selected",x.dataset.id===b.dataset.id));let s=document.getElementById("send");s.dataset.target=b.dataset.id;s.disabled=false}
 else if(a==="send"&&room){await rpc("alibi_submit_vote",{p_code:room.code,p_token:room.token,p_target:b.dataset.target});voted=true;refresh()}
-else if(a==="finish")await phase("results");else if(a==="new")await phase("waiting");else if(a==="retry")refresh();else if(a==="leave"){room=null;phaseRendered="";lobbyCount=-1;onlineMenu()}
+else if(a==="finish")await phase("results");else if(a==="new")await phase("waiting");else if(a==="retry")refresh();else if(a==="leave"){await rpc("alibi_leave_room",{p_code:room.code,p_token:room.token});sessionStorage.removeItem("alibi-room");room=null;phaseRendered="";lobbyCount=-1;onlineMenu()}
 }catch(ex){error(ex.message||"Não foi possível concluir.")}});
 document.addEventListener("submit",async e=>{let f=e.target;if(!["local","create","join"].includes(f.id))return;e.preventDefault();try{if(f.id==="local"){let ns=v("names").split(/\r?\n/).map(x=>x.trim()).filter(Boolean),n=+v("nimp");if(ns.length<3||ns.length>16)return error("Adicione de 3 a 16 jogadores.");if(new Set(ns.map(x=>x.toLowerCase())).size!==ns.length)return error("Use nomes diferentes.");if(n>=ns.length-1)return error("Deixe ao menos 2 jogadores inocentes.");start(ns,n,v("cat"))}else{let name=v("oname").trim();if(name.length<2)return error("Informe um nome com pelo menos 2 letras.");if(f.id==="create")await createRoom(name);else{let code=v("code").trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(code))return error("O código deve ter 5 caracteres.");await joinRoom(code,name)}}}catch(ex){error(ex.message||"Falha ao iniciar.")}});
+try{const saved=JSON.parse(sessionStorage.getItem("alibi-room")||"null");if(saved?.code&&saved?.token){room=saved;phaseRendered="";lobbyCount=-1;openRoom()}}catch(_){sessionStorage.removeItem("alibi-room")}
 })();
