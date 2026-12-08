@@ -361,7 +361,7 @@ begin
 end; $$;
 
 create or replace function public.alibi_leave_room(p_code text, p_token uuid)
-returns jsonb language plpgsql security definer set search_path = public, pg_temp as $
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   v_room public.alibi_rooms%rowtype;
   v_player public.alibi_players%rowtype;
@@ -383,7 +383,7 @@ begin
     update public.alibi_players set is_host=true where id=v_next.id;
   end if;
   return jsonb_build_object('left',true);
-end; $;
+end; $$;
 
 revoke all on function public.alibi_create_room(text,uuid) from public;
 revoke all on function public.alibi_join_room(text,text,uuid) from public;
