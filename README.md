@@ -9,15 +9,19 @@ Aplicação web estática, em português, responsiva para celular e computador.
 ### Modo presencial
 - Configuração de 3 a 16 jogadores por nome.
 - Escolha de impostores, deixando pelo menos 2 inocentes.
-- 15 variedades com mais de 300 palavras e referências: animais, comidas, objetos, lugares, profissões, videogames, famosos, desenhos e animes, filmes e séries, música, esportes, memes, super-heróis, mitologia e jogos de tabuleiro.
+- 16 variedades com mais de 330 palavras e referências: animais, comidas, objetos, lugares, profissões, videogames, famosos, desenhos e animes, filmes e séries, música, esportes, internet e memes, memes brasileiros, super-heróis, mitologia e jogos de tabuleiro.
 - Seleção de várias categorias ao mesmo tempo ou mistura de todas.
 - Campo de palavras personalizadas sem quantidade fixa de linhas, incluído no sorteio daquela partida.
 - Revelação individual e sigilosa, passando um único celular.
 - Pista contextual indireta para o impostor, sem entregar a palavra.
 - Lista fixa dos sete participantes (Nick, Abraão, Italo, Dirceu, Ellen, Gustavo e Celestino), todos selecionados inicialmente; basta desmarcar quem não estiver presente.
 - Discussão com temporizador.
-- Votação individual no mesmo aparelho.
-- Resultado com palavra, papéis e contagem de votos.
+- Votação individual no mesmo aparelho, com apenas jogadores ativos votando.
+- Cada eliminado revela se era inocente ou impostor e não participa das próximas votações.
+- A mesma palavra e os mesmos papéis continuam durante as eliminações sucessivas.
+- Empate não elimina ninguém; a discussão e a votação são repetidas.
+- O grupo vence ao eliminar todos os impostores. Os impostores vencem quando ficam em número igual ou maior que os inocentes restantes.
+- Resultado final com palavra, papéis e contagem de votos.
 - A partida só termina quando a votação identifica todos os impostores sem empate com inocentes. Se o grupo votar em um inocente ou houver empate, todos permanecem e uma nova rodada começa com palavra e papéis sorteados novamente.
 
 O site inclui um service worker e um manifesto instalável. Depois da primeira visita com internet e do cache inicial dos arquivos, o modo presencial pode ser aberto offline; ele não precisa de conta.
@@ -31,7 +35,7 @@ A interface e as chamadas de sala estão implementadas. Para ativar partidas ent
 - Palavras personalizadas enviadas pelo anfitrião e usadas apenas naquela rodada.
 - Pista secreta e contextual entregue somente ao impostor.
 - Sincronização das etapas por consulta periódica ao banco.
-- Votos privados e revelação apenas no encerramento.
+- Votos privados em ciclos sucessivos de eliminação, com revelação individual do papel de cada eliminado e continuidade da mesma rodada até uma das equipes vencer.
 
 As atribuições ficam em tabelas sem acesso direto pelo navegador. O cliente usa funções RPC com token individual; a função de atribuição retorna a palavra somente para quem não é impostor.
 
