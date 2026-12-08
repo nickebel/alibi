@@ -11,6 +11,8 @@ Aplicação web estática, em português, responsiva para celular e computador.
 - Escolha de impostores, deixando pelo menos 2 inocentes.
 - Categorias de palavras ou seleção aleatória.
 - Revelação individual e sigilosa, passando um único celular.
+- Pista contextual exclusiva para o impostor, sem mostrar a palavra.
+- Lista inicial já preenchida com Nick, Abraão, Italo, Dirceu, Ellen, Gustavo e Celestino.
 - Discussão com temporizador.
 - Votação individual no mesmo aparelho.
 - Resultado com palavra, papéis e contagem de votos.
@@ -23,6 +25,7 @@ A interface e as chamadas de sala estão implementadas. Para ativar partidas ent
 - Salas privadas com código de 5 caracteres.
 - Entrada de participantes pelo próprio celular ou computador.
 - Distribuição individual dos papéis.
+- Pista secreta e contextual entregue somente ao impostor.
 - Sincronização das etapas por consulta periódica ao banco.
 - Votos privados e revelação apenas no encerramento.
 
