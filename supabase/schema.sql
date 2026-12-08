@@ -296,6 +296,31 @@ begin
     'votes',v_votes,'group_won',v_group_won);
 end; $$;
 
+create or replace function public.alibi_leave_room(p_code text, p_token uuid)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $
+declare
+  v_room public.alibi_rooms%rowtype;
+  v_player public.alibi_players%rowtype;
+  v_next public.alibi_players%rowtype;
+begin
+  select r.* into v_room from public.alibi_rooms r join public.alibi_players p on p.room_id=r.id
+    where r.code=upper(trim(p_code)) and p.token=p_token for update of r;
+  if not found then raise exception 'Sala não encontrada.'; end if;
+  if v_room.phase not in ('waiting','results') then
+    raise exception 'Não é possível sair durante uma rodada em andamento.';
+  end if;
+  select * into v_player from public.alibi_players where room_id=v_room.id and token=p_token;
+  delete from public.alibi_players where id=v_player.id;
+  select * into v_next from public.alibi_players where room_id=v_room.id order by joined_at limit 1;
+  if not found then
+    delete from public.alibi_rooms where id=v_room.id;
+  elsif v_player.is_host then
+    update public.alibi_players set is_host=false where room_id=v_room.id;
+    update public.alibi_players set is_host=true where id=v_next.id;
+  end if;
+  return jsonb_build_object('left',true);
+end; $;
+
 revoke all on function public.alibi_create_room(text,uuid) from public;
 revoke all on function public.alibi_join_room(text,text,uuid) from public;
 revoke all on function public.alibi_room_snapshot(text,uuid) from public;
@@ -305,6 +330,7 @@ revoke all on function public.alibi_mark_seen(text,uuid) from public;
 revoke all on function public.alibi_set_phase(text,uuid,text) from public;
 revoke all on function public.alibi_submit_vote(text,uuid,uuid) from public;
 revoke all on function public.alibi_results(text,uuid) from public;
+revoke all on function public.alibi_leave_room(text,uuid) from public;
 
 grant execute on function public.alibi_create_room(text,uuid) to anon, authenticated;
 grant execute on function public.alibi_join_room(text,text,uuid) to anon, authenticated;
@@ -315,4 +341,5 @@ grant execute on function public.alibi_mark_seen(text,uuid) to anon, authenticat
 grant execute on function public.alibi_set_phase(text,uuid,text) to anon, authenticated;
 grant execute on function public.alibi_submit_vote(text,uuid,uuid) to anon, authenticated;
 grant execute on function public.alibi_results(text,uuid) to anon, authenticated;
+grant execute on function public.alibi_leave_room(text,uuid) to anon, authenticated;
 
