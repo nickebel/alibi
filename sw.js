@@ -1,4 +1,4 @@
-const CACHE_NAME = "alibi-static-v3";
+const CACHE_NAME = "alibi-static-v4";
 const CORE_FILES = [
   "./",
   "./index.html",
