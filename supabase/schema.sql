@@ -309,7 +309,7 @@ revoke all on function public.alibi_results(text,uuid) from public;
 grant execute on function public.alibi_create_room(text,uuid) to anon, authenticated;
 grant execute on function public.alibi_join_room(text,text,uuid) to anon, authenticated;
 grant execute on function public.alibi_room_snapshot(text,uuid) to anon, authenticated;
-grant execute on function public.alibi_start_round(text,text,integer) to anon, authenticated;
+grant execute on function public.alibi_start_round(text,uuid,text,integer) to anon, authenticated;
 grant execute on function public.alibi_my_assignment(text,uuid) to anon, authenticated;
 grant execute on function public.alibi_mark_seen(text,uuid) to anon, authenticated;
 grant execute on function public.alibi_set_phase(text,uuid,text) to anon, authenticated;
