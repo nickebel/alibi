@@ -1,0 +1,19 @@
+{
+  "name": "ÁLIBI — Ninguém é inocente",
+  "short_name": "ÁLIBI",
+  "description": "Um jogo de palavras, blefe e investigação.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b090d",
+  "theme_color": "#0b090d",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
