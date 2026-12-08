@@ -14,7 +14,7 @@ function render(h,keep=false){if(!keep)stop();app.innerHTML=h;scrollTo({top:0,be
 function shell(k,t,d,b){return '<section class="screen"><button class="back-link" data-a="home">← VOLTAR AO INÍCIO</button><div class="kicker">'+k+'</div><h1 class="page-title">'+t+'</h1><p class="page-subtitle">'+d+'</p>'+b+'</section>'}
 function error(m){let e=document.getElementById("err");if(e)e.innerHTML='<div class="error">'+esc(m)+'</div>'}
 const v=id=>document.getElementById(id)?.value||"";
-function homePage(){room=null;g=null;render(home)}
+function homePage(){room=null;g=null;phaseRendered="";lobbyCount=-1;render(home)}
 function setup(){render(shell("MODO PRESENCIAL","Prepare a partida.","Digite um nome por linha. Cada pessoa verá seu papel em segredo.",`
 <form id="local" class="panel"><label class="field"><span class="field-label">JOGADORES</span><textarea class="textarea" id="names">Jogador 1
 Jogador 2
@@ -50,8 +50,8 @@ function onlineForm(join){if(!client())return configure();render(shell(join?"ENT
 <label class="field"><span class="field-label">SEU NOME</span><input class="input" id="oname" maxlength="18" required></label><div id="err"></div><button class="button button-primary button-full">${join?"Entrar":"Criar sala"} ↗</button></form>`))}
 async function rpc(fn,args){let {data,error}=await client().rpc(fn,args);if(error)throw error;return data}
 const token=()=>crypto.randomUUID();
-async function createRoom(name){let t=token(),d=await rpc("alibi_create_room",{p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:true};voted=false;openRoom()}
-async function joinRoom(code,name){let t=token(),d=await rpc("alibi_join_room",{p_code:code,p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:false};voted=false;openRoom()}
+async function createRoom(name){let t=token(),d=await rpc("alibi_create_room",{p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:true};voted=false;phaseRendered="";lobbyCount=-1;openRoom()}
+async function joinRoom(code,name){let t=token(),d=await rpc("alibi_join_room",{p_code:code,p_name:name,p_token:t});room={code:d.code,id:d.player_id,token:t,name,host:false};voted=false;phaseRendered="";lobbyCount=-1;openRoom()}
 const snap=()=>rpc("alibi_room_snapshot",{p_code:room.code,p_token:room.token});
 async function openRoom(){render('<div class="loading"><span class="spinner"></span> Conectando à sala...</div>',true);await refresh();poll=setInterval(refresh,2500)}
 function rows(ps){return '<div class="player-list">'+ps.map(p=>'<div class="player-row"><span>'+esc(p.name)+'</span><small>'+(p.is_host?"ANFITRIÃO":"JOGADOR")+'</small></div>').join("")+'</div>'}
