@@ -18,6 +18,7 @@ Aplicação web estática, em português, responsiva para celular e computador.
 - Discussão com temporizador.
 - Votação individual no mesmo aparelho.
 - Resultado com palavra, papéis e contagem de votos.
+- A partida só termina quando a votação identifica todos os impostores sem empate com inocentes. Se o grupo votar em um inocente ou houver empate, todos permanecem e uma nova rodada começa com palavra e papéis sorteados novamente.
 
 O site inclui um service worker e um manifesto instalável. Depois da primeira visita com internet e do cache inicial dos arquivos, o modo presencial pode ser aberto offline; ele não precisa de conta.
 
