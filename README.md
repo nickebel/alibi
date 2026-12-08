@@ -15,7 +15,7 @@ Aplicação web estática, em português, responsiva para celular e computador.
 - Votação individual no mesmo aparelho.
 - Resultado com palavra, papéis e contagem de votos.
 
-O modo presencial roda no navegador e não precisa de conta ou conexão depois que os arquivos forem carregados.
+O site inclui um service worker e um manifesto instalável. Depois da primeira visita com internet e do cache inicial dos arquivos, o modo presencial pode ser aberto offline; ele não precisa de conta.
 
 ### Modo online
 A interface e as chamadas de sala estão implementadas. Para ativar partidas entre aparelhos, conecte um projeto Supabase:
@@ -64,6 +64,7 @@ A chave anon/publishable é destinada ao cliente público. **Nunca coloque uma c
 ## Observações
 
 - O jogo presencial guarda o estado apenas na memória da aba. Atualizar ou fechar a página encerra a partida local.
+- O cache offline depende de uma primeira visita online para instalar o service worker e guardar os arquivos.
 - O modo online depende da configuração do Supabase e de internet nos dispositivos.
 - O código da sala e o token de sessão são credenciais de acesso à partida. Não compartilhe o token de ninguém.
 - O banco não fornece leitura direta das tabelas para anon/authenticated; as operações passam pelas funções RPC do schema.
