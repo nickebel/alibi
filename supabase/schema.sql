@@ -135,7 +135,7 @@ begin
     into v_has_voted;
   return jsonb_build_object(
     'code',v_room.code,'phase',v_room.phase,'current_round',v_room.current_round,
-    'players',v_players,'vote_count',v_count,'has_voted',v_has_voted
+    'players',v_players,'vote_count',v_count,'has_voted',v_has_voted,'has_seen',(v_me.ready_round=v_room.current_round)
   );
 end; $$;
 
