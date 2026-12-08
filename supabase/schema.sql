@@ -76,55 +76,55 @@ on conflict (category, word) do nothing;
 
 update public.alibi_words
 set hint = case word
-    when 'Girafa' then 'É uma presença difícil de ignorar em um safári.',
-    when 'Pinguim' then 'Seu jeito de andar chama mais atenção que sua velocidade.',
-    when 'Golfinho' then 'Costuma ser associado a apresentações e acrobacias no mar.',
-    when 'Coruja' then 'Virou símbolo de sabedoria em muitas histórias.',
-    when 'Canguru' then 'É um dos símbolos mais lembrados da Austrália.',
-    when 'Tubarão' then 'Seu nome aparece com frequência em histórias de suspense no oceano.',
-    when 'Polvo' then 'É famoso por escapar de situações que parecem impossíveis.',
-    when 'Raposa' then 'Em fábulas, costuma representar astúcia.',
-    when 'Tartaruga' then 'É lembrada pela calma e pela longevidade.',
-    when 'Abelha' then 'Tem um papel pequeno, mas importante, na produção de muitos alimentos.',
-    when 'Lasanha' then 'É um prato que costuma render travessas e disputa pela última porção.',
-    when 'Brigadeiro' then 'É presença quase obrigatória em comemorações brasileiras.',
-    when 'Acarajé' then 'É uma das comidas de rua mais marcantes da Bahia.',
-    when 'Pipoca' then 'Seu cheiro costuma anunciar uma sessão de entretenimento.',
-    when 'Sushi' then 'Nele, apresentação e frescor fazem parte da experiência.',
-    when 'Coxinha' then 'Faz sucesso em festas, lanchonetes e balcões de padaria.',
-    when 'Tapioca' then 'No café da manhã, pode aparecer no lugar do pão.',
-    when 'Hambúrguer' then 'É um clássico de lanchonetes e redes de fast-food.',
-    when 'Feijoada' then 'É associada a encontros de fim de semana e bons acompanhamentos.',
-    when 'Sorvete' then 'No calor, pode virar sobremesa ou até passeio.',
-    when 'Guarda-chuva' then 'Costuma ser lembrado quando a previsão do tempo muda.',
-    when 'Abajur' then 'Ajuda a criar um clima confortável para ler antes de dormir.',
-    when 'Relógio' then 'Muita gente olha para ele mesmo com o celular por perto.',
-    when 'Tesoura' then 'Quase sempre aparece em gavetas de escola ou escritório.',
-    when 'Mochila' then 'Companheira de rotina de estudantes e de pequenas viagens.',
-    when 'Espelho' then 'Antes de sair de casa, muita gente faz uma última conferência nele.',
-    when 'Lanterna' then 'É o tipo de objeto que faz falta quando a energia acaba.',
-    when 'Câmera' then 'Durante muito tempo, foi companheira inseparável de viagens.',
-    when 'Garrafa' then 'É comum entre quem tenta manter o hábito de beber água.',
-    when 'Fone' then 'Ajuda a criar uma bolha particular em lugares movimentados.',
-    when 'Biblioteca' then 'O silêncio é quase uma regra não escrita desse lugar.',
-    when 'Aeroporto' then 'Despedidas e reencontros acontecem ali todos os dias.',
-    when 'Praia' then 'O movimento muda bastante conforme o clima e o feriado.',
-    when 'Hospital' then 'Plantões e salas de espera fazem parte da rotina desse lugar.',
-    when 'Museu' then 'Muita gente visita para ver coisas que não estão à venda.',
-    when 'Cinema' then 'As luzes diminuem antes de a história começar.',
-    when 'Floresta' then 'Pode esconder trilhas e sons que a cidade não tem.',
-    when 'Estádio' then 'O barulho da torcida pode ser ouvido de longe.',
-    when 'Castelo' then 'Aparece bastante em contos de reis, rainhas e lendas.',
-    when 'Escola' then 'O sinal costuma marcar os diferentes momentos do dia.',
-    when 'Astronauta' then 'É uma profissão que depende de muito treino e equipes enormes.',
-    when 'Detetive' then 'Precisa juntar pequenos detalhes para entender uma história.',
-    when 'Chef' then 'Seu trabalho pode continuar mesmo depois de a cozinha fechar.',
-    when 'Bombeiro' then 'É chamado quando uma situação exige coragem e coordenação.',
-    when 'Arquiteto' then 'Antes de existir um prédio, já existe o trabalho dessa pessoa.',
-    when 'Mágico' then 'O público tenta descobrir o segredo, mas o momento certo é parte do espetáculo.',
-    when 'Fotógrafo' then 'Às vezes espera bastante para conseguir registrar um único instante.',
-    when 'Piloto' then 'Antes de cada viagem, existe uma rotina de checagens.',
-    when 'Juiz' then 'Ouvir os dois lados é essencial para seu trabalho.',
+    when 'Girafa' then 'É uma presença difícil de ignorar em um safári.'
+    when 'Pinguim' then 'Seu jeito de andar chama mais atenção que sua velocidade.'
+    when 'Golfinho' then 'Costuma ser associado a apresentações e acrobacias no mar.'
+    when 'Coruja' then 'Virou símbolo de sabedoria em muitas histórias.'
+    when 'Canguru' then 'É um dos símbolos mais lembrados da Austrália.'
+    when 'Tubarão' then 'Seu nome aparece com frequência em histórias de suspense no oceano.'
+    when 'Polvo' then 'É famoso por escapar de situações que parecem impossíveis.'
+    when 'Raposa' then 'Em fábulas, costuma representar astúcia.'
+    when 'Tartaruga' then 'É lembrada pela calma e pela longevidade.'
+    when 'Abelha' then 'Tem um papel pequeno, mas importante, na produção de muitos alimentos.'
+    when 'Lasanha' then 'É um prato que costuma render travessas e disputa pela última porção.'
+    when 'Brigadeiro' then 'É presença quase obrigatória em comemorações brasileiras.'
+    when 'Acarajé' then 'É uma das comidas de rua mais marcantes da Bahia.'
+    when 'Pipoca' then 'Seu cheiro costuma anunciar uma sessão de entretenimento.'
+    when 'Sushi' then 'Nele, apresentação e frescor fazem parte da experiência.'
+    when 'Coxinha' then 'Faz sucesso em festas, lanchonetes e balcões de padaria.'
+    when 'Tapioca' then 'No café da manhã, pode aparecer no lugar do pão.'
+    when 'Hambúrguer' then 'É um clássico de lanchonetes e redes de fast-food.'
+    when 'Feijoada' then 'É associada a encontros de fim de semana e bons acompanhamentos.'
+    when 'Sorvete' then 'No calor, pode virar sobremesa ou até passeio.'
+    when 'Guarda-chuva' then 'Costuma ser lembrado quando a previsão do tempo muda.'
+    when 'Abajur' then 'Ajuda a criar um clima confortável para ler antes de dormir.'
+    when 'Relógio' then 'Muita gente olha para ele mesmo com o celular por perto.'
+    when 'Tesoura' then 'Quase sempre aparece em gavetas de escola ou escritório.'
+    when 'Mochila' then 'Companheira de rotina de estudantes e de pequenas viagens.'
+    when 'Espelho' then 'Antes de sair de casa, muita gente faz uma última conferência nele.'
+    when 'Lanterna' then 'É o tipo de objeto que faz falta quando a energia acaba.'
+    when 'Câmera' then 'Durante muito tempo, foi companheira inseparável de viagens.'
+    when 'Garrafa' then 'É comum entre quem tenta manter o hábito de beber água.'
+    when 'Fone' then 'Ajuda a criar uma bolha particular em lugares movimentados.'
+    when 'Biblioteca' then 'O silêncio é quase uma regra não escrita desse lugar.'
+    when 'Aeroporto' then 'Despedidas e reencontros acontecem ali todos os dias.'
+    when 'Praia' then 'O movimento muda bastante conforme o clima e o feriado.'
+    when 'Hospital' then 'Plantões e salas de espera fazem parte da rotina desse lugar.'
+    when 'Museu' then 'Muita gente visita para ver coisas que não estão à venda.'
+    when 'Cinema' then 'As luzes diminuem antes de a história começar.'
+    when 'Floresta' then 'Pode esconder trilhas e sons que a cidade não tem.'
+    when 'Estádio' then 'O barulho da torcida pode ser ouvido de longe.'
+    when 'Castelo' then 'Aparece bastante em contos de reis, rainhas e lendas.'
+    when 'Escola' then 'O sinal costuma marcar os diferentes momentos do dia.'
+    when 'Astronauta' then 'É uma profissão que depende de muito treino e equipes enormes.'
+    when 'Detetive' then 'Precisa juntar pequenos detalhes para entender uma história.'
+    when 'Chef' then 'Seu trabalho pode continuar mesmo depois de a cozinha fechar.'
+    when 'Bombeiro' then 'É chamado quando uma situação exige coragem e coordenação.'
+    when 'Arquiteto' then 'Antes de existir um prédio, já existe o trabalho dessa pessoa.'
+    when 'Mágico' then 'O público tenta descobrir o segredo, mas o momento certo é parte do espetáculo.'
+    when 'Fotógrafo' then 'Às vezes espera bastante para conseguir registrar um único instante.'
+    when 'Piloto' then 'Antes de cada viagem, existe uma rotina de checagens.'
+    when 'Juiz' then 'Ouvir os dois lados é essencial para seu trabalho.'
     when 'Cientista' then 'Avança com perguntas, testes e resultados que podem surpreender.'
     else coalesce(hint, 'Pense em uma associação relacionada à palavra, sem descrevê-la diretamente.')
   end;
